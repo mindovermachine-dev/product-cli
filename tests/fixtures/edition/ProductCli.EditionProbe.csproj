@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The edition probe (ADR-0015 D5). A library, checked as product code at
+    src/ProductCli.EditionProbe/, that imports the real pin,
+    src/ProductCli.Vocabulary/Edition/1/edition.props, and so runs the real
+    ProductCliEditionPin. A test sets ProbeEditionDirectory to a directory
+    holding copies of the two files, changed or not, and the real files are
+    never touched. ProbeEditionOrder=reversed declares them in the other
+    order. EditionTests reads the build's result.
+  -->
+  <PropertyGroup>
+    <ArchLayer>0</ArchLayer>
+    <SdlcEditionDirectory>$(ProbeEditionDirectory)</SdlcEditionDirectory>
+  </PropertyGroup>
+
+  <Import Project="../../../src/ProductCli.Vocabulary/Edition/1/edition.props" />
+
+  <ItemGroup Condition="'$(ProbeEditionOrder)' == 'reversed'">
+    <_ProbeEditionFile Include="@(SdlcEditionFile)" />
+    <SdlcEditionFile Remove="@(SdlcEditionFile)" />
+    <SdlcEditionFile Include="@(_ProbeEditionFile->WithMetadataValue('Filename', 'shapes'))" />
+    <SdlcEditionFile Include="@(_ProbeEditionFile->WithMetadataValue('Filename', 'ontology'))" />
+  </ItemGroup>
+
+</Project>

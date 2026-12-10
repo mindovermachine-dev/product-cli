@@ -52,6 +52,22 @@ internal static class Probe
         return Build("tests/fixtures/build-policy/ProductCli.PolicyProbe.csproj", properties);
     }
 
+    /// <summary>
+    /// The edition probe (ADR-0015 D5), checking the two edition files in
+    /// <paramref name="directory"/> against the real pin, declared in hash
+    /// order, or in the other order if <paramref name="reversed"/>.
+    /// </summary>
+    internal static CommandResult Edition(string directory, bool reversed)
+    {
+        Dictionary<string, string> properties = new()
+        {
+            ["ProbeEditionDirectory"] = directory,
+            ["ProbeEditionOrder"] = reversed ? "reversed" : "pinned",
+        };
+
+        return Build("tests/fixtures/edition/ProductCli.EditionProbe.csproj", properties);
+    }
+
     private static CommandResult Build(string probe, Dictionary<string, string> properties)
     {
         string artifacts = Path.Combine(Path.GetTempPath(), "productcli-probe-" + Guid.NewGuid().ToString("N"));
