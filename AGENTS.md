@@ -59,7 +59,7 @@ no layer (`.globalconfig`).
 
 | Layer | Project | Holds |
 |---|---|---|
-| 0 | `ProductCli.Vocabulary` | the generated node records, the `sdlc:` terms, the edition |
+| 0 | `ProductCli.Vocabulary` | the generated node records, the `sdlc:` terms, the edition (edition 1, embedded and hash-checked, ADR-0015) |
 | 1 | `ProductCli.Canonical` | the RDFC graph, the exporters, the `dpp/1` record; references `Varve.Rdf` |
 | 2 | `ProductCli.Shapes` | the shape-engine contract, over Varve |
 | 3 | `ProductCli.Draft` | the draft-store contract, over Varve; DPP commits |
@@ -88,6 +88,10 @@ ADR-0013 D4). Versions are central: no project file carries one.
   naming no file in `docs/decisions/` (`PCLI0002`), and on a reference from
   outside an entry's `Scope=` (`PCLI0003`). `BuildPolicyTests` builds each
   failing case on every run.
+- **The build also fails** when the embedded `sdlc:` edition differs from its
+  pin (ADR-0015): when its files, in order, do not hash to the edition hash
+  (`PCLI0006`), and when a file is missing or differs from its own sha256
+  (`PCLI0007`). `EditionTests` builds each failing case on every run.
 - **Versions are resolved from nuget.org**, never from memory, and the date is
   recorded in the commit that adds or changes them.
 - Every `DecisionDriven.Analyzers` rule is on, as an error. The first public
