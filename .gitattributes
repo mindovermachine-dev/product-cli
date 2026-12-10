@@ -4,3 +4,6 @@
 
 # The vendored fixtures are compared by sha256, so git never touches their bytes.
 tests/fixtures/ddd/** -text
+
+# The sdlc: edition's files are pinned by sha256 (ADR-0015), so git never touches their bytes.
+src/ProductCli.Vocabulary/Edition/** -text

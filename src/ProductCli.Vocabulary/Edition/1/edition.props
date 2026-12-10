@@ -1,0 +1,37 @@
+<Project>
+
+  <!--
+    The sdlc: edition 1 pin (ADR-0015 D1, D5), stated once for the build.
+    Imported by ProductCli.Vocabulary, which embeds the files, and by the
+    edition probe under tests/fixtures/edition/, which builds the check
+    against copies. ProductCliEditionPin (Directory.Build.targets) fails the
+    build when the files differ from it:
+
+      PCLI0006  the sha256 over the files, in the order below, is not SdlcEditionHash
+      PCLI0007  a file is missing, or its sha256 is not its Sha256
+
+    Source: mindovermachine-dev/decision-driven-design, tag v0.6.0 (tag object
+    bb47a720832c77f6a53c82b90388cd4a2c5c23bf, commit
+    1ab1de005eb60ce2ea019e9942cd52b790aab0e7), applications/sdlc/what/.
+    SdlcEditionDirectory is this directory unless a project sets it first.
+  -->
+  <PropertyGroup>
+    <SdlcEditionVersionIri>https://decision-driven-design.dk/ns/sdlc/1</SdlcEditionVersionIri>
+    <SdlcEditionHash>sha256:a2006d9da588586bbf7ac19b3eec4861ff5a1aec0006a61784e9e0d842672f29</SdlcEditionHash>
+    <SdlcEditionDirectory Condition="'$(SdlcEditionDirectory)' == ''">$(MSBuildThisFileDirectory)</SdlcEditionDirectory>
+    <SdlcEditionDirectory>$([MSBuild]::EnsureTrailingSlash('$(SdlcEditionDirectory)'))</SdlcEditionDirectory>
+  </PropertyGroup>
+
+  <!-- In hash order: ontology.ttl, then shapes.ttl. -->
+  <ItemGroup>
+    <SdlcEditionFile Include="$(SdlcEditionDirectory)ontology.ttl"
+                     Sha256="e640b80f6312eee9063921756fd727700b65886201d769e9f16639736554aa02"
+                     LogicalName="ProductCli.Vocabulary.Edition.1.ontology.ttl"
+                     Constant="OntologyResource" />
+    <SdlcEditionFile Include="$(SdlcEditionDirectory)shapes.ttl"
+                     Sha256="89084dc5dad52abaa29c8fe6e859005b367cf78aac233105996c11e4ecdb2741"
+                     LogicalName="ProductCli.Vocabulary.Edition.1.shapes.ttl"
+                     Constant="ShapesResource" />
+  </ItemGroup>
+
+</Project>

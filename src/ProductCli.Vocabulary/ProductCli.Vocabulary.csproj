@@ -5,4 +5,13 @@
     <ArchLayer>0</ArchLayer>
   </PropertyGroup>
 
+  <!-- ADR-0015 D4: the sdlc: edition 1 files, embedded byte for byte, and checked against the pin at every build (D5). -->
+  <Import Project="Edition/1/edition.props" />
+
+  <ItemGroup>
+    <None Remove="@(SdlcEditionFile)" />
+    <!-- Each item carries its LogicalName from edition.props. -->
+    <EmbeddedResource Include="@(SdlcEditionFile)" />
+  </ItemGroup>
+
 </Project>
