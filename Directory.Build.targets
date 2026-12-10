@@ -131,4 +131,109 @@
            Text="$(MSBuildProjectName) is a library and has no PublicAPI.Shipped.txt and PublicAPI.Unshipped.txt beside its project file (ADR-0002 D3)." />
   </Target>
 
+  <!--
+    The sdlc: edition pin (ADR-0015 D5). A project that imports an edition's
+    edition.props declares SdlcEditionFile items, in hash order, each with
+    its Sha256, and the pin's SdlcEditionHash. Every build of such a project
+    checks the files against the pin before it compiles. The target has no
+    inputs or outputs, so an incremental build never skips it.
+
+      PCLI0006  the sha256 over the files, in their declared order, is not SdlcEditionHash
+      PCLI0007  a file is missing, or its sha256 is not its Sha256
+
+    It then writes the pin as constants into obj/, for the code to read
+    (ProductCli.Vocabulary.SdlcEdition), so the code and the check read one
+    statement of the pin.
+  -->
+  <UsingTask TaskName="ProductCliEditionHash"
+             TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Files ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <Hash ParameterType="System.String" Output="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Security.Cryptography" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        // The edition hash (DDD-dec-72): sha256 over the files' bytes, in order, with nothing between them.
+        using (IncrementalHash sha256 = IncrementalHash.CreateHash(HashAlgorithmName.SHA256))
+        {
+            foreach (ITaskItem file in Files)
+            {
+                sha256.AppendData(File.ReadAllBytes(file.GetMetadata("FullPath")));
+            }
+
+            Hash = "sha256:" + BitConverter.ToString(sha256.GetHashAndReset()).Replace("-", "").ToLowerInvariant();
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="ProductCliEditionPin"
+          Condition="'@(SdlcEditionFile)' != ''"
+          BeforeTargets="BeforeBuild">
+    <PropertyGroup>
+      <_ProductCliEditionPinFile>$(IntermediateOutputPath)SdlcEditionPin.g.cs</_ProductCliEditionPinFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <_ProductCliEditionMissing Include="@(SdlcEditionFile)" Condition="!Exists('%(FullPath)')" />
+    </ItemGroup>
+
+    <Error Condition="'@(_ProductCliEditionMissing)' != ''"
+           Code="PCLI0007"
+           File="$(MSBuildProjectFullPath)"
+           Text="The sdlc: edition file %(_ProductCliEditionMissing.Filename)%(_ProductCliEditionMissing.Extension) is missing: %(_ProductCliEditionMissing.FullPath) (ADR-0015 D5)." />
+
+    <GetFileHash Files="@(SdlcEditionFile)" Algorithm="SHA256" HashEncoding="hex">
+      <Output TaskParameter="Items" ItemName="_ProductCliEditionHashed" />
+    </GetFileHash>
+
+    <ItemGroup>
+      <_ProductCliEditionHashed>
+        <Actual>$([System.String]::Copy('%(FileHash)').ToLowerInvariant())</Actual>
+      </_ProductCliEditionHashed>
+    </ItemGroup>
+
+    <ProductCliEditionHash Files="@(SdlcEditionFile)">
+      <Output TaskParameter="Hash" PropertyName="_ProductCliEditionHash" />
+    </ProductCliEditionHash>
+
+    <!-- Both checks report before the build stops, so a changed byte names its file and the pin. -->
+    <Error Condition="'%(_ProductCliEditionHashed.Actual)' != '%(_ProductCliEditionHashed.Sha256)'"
+           ContinueOnError="ErrorAndContinue"
+           Code="PCLI0007"
+           File="%(_ProductCliEditionHashed.FullPath)"
+           Text="The sdlc: edition file %(_ProductCliEditionHashed.Filename)%(_ProductCliEditionHashed.Extension) has sha256 %(_ProductCliEditionHashed.Actual), and the pin records %(_ProductCliEditionHashed.Sha256) (ADR-0015 D1, D5)." />
+
+    <Error Condition="'$(_ProductCliEditionHash)' != '$(SdlcEditionHash)'"
+           Code="PCLI0006"
+           File="$(MSBuildProjectFullPath)"
+           Text="The sdlc: edition files (@(SdlcEditionFile->'%(Filename)%(Extension)', ', '), in that order) hash to $(_ProductCliEditionHash), and the pin is $(SdlcEditionHash) (ADR-0015 D1, D5)." />
+
+    <ItemGroup>
+      <_ProductCliEditionPinLine Include="// Written by ProductCliEditionPin (Directory.Build.targets) from the pin it checked (ADR-0015 D5)." />
+      <_ProductCliEditionPinLine Include="namespace $(RootNamespace)%3B" />
+      <_ProductCliEditionPinLine Include="/// &lt;summary&gt;The sdlc: edition pin, as the build checked it against the embedded files.&lt;/summary&gt;" />
+      <_ProductCliEditionPinLine Include="internal static class SdlcEditionPin" />
+      <_ProductCliEditionPinLine Include="{" />
+      <_ProductCliEditionPinLine Include="%20%20%20%20internal const string VersionIri = &quot;$(SdlcEditionVersionIri)&quot;%3B" />
+      <_ProductCliEditionPinLine Include="%20%20%20%20internal const string Hash = &quot;$(SdlcEditionHash)&quot;%3B" />
+      <_ProductCliEditionPinLine Include="@(SdlcEditionFile->'    internal const string %(Constant) = &quot;%(LogicalName)&quot;%3B')" />
+      <_ProductCliEditionPinLine Include="}" />
+    </ItemGroup>
+
+    <WriteLinesToFile File="$(_ProductCliEditionPinFile)"
+                      Lines="@(_ProductCliEditionPinLine)"
+                      Overwrite="true"
+                      WriteOnlyWhenDifferent="true" />
+
+    <ItemGroup>
+      <Compile Include="$(_ProductCliEditionPinFile)" />
+      <FileWrites Include="$(_ProductCliEditionPinFile)" />
+    </ItemGroup>
+  </Target>
+
 </Project>

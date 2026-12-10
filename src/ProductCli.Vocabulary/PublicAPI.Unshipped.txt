@@ -1,0 +1,6 @@
+#nullable enable
+ProductCli.Vocabulary.SdlcEdition
+static ProductCli.Vocabulary.SdlcEdition.Hash.get -> string!
+static ProductCli.Vocabulary.SdlcEdition.OpenOntology() -> System.IO.Stream!
+static ProductCli.Vocabulary.SdlcEdition.OpenShapes() -> System.IO.Stream!
+static ProductCli.Vocabulary.SdlcEdition.VersionIri.get -> System.Uri!
