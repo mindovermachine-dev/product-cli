@@ -1,0 +1,41 @@
+format: 1
+version: v0.8.0-preview.4
+title: sdlc edition 1 pinned — embedded byte for byte, checked at every build
+date: 2026-12-10
+basis:
+  - issue: 174
+  - definition: mindovermachine-dev/decision-driven-design@bf563f6d959259dce0d77c9bf164f4f6a1b35c3f
+  - definition-ruling: D1.1
+  - definition-ruling: D1.19
+  - definition-ruling: D1.20
+  - sdlc-edition: https://decision-driven-design.dk/ns/sdlc/1, sha256:a2006d9da588586bbf7ac19b3eec4861ff5a1aec0006a61784e9e0d842672f29, decision-driven-design v0.6.0 (tag object bb47a720832c77f6a53c82b90388cd4a2c5c23bf, commit 1ab1de005eb60ce2ea019e9942cd52b790aab0e7)
+  - adr: "0015"
+summary: |
+  ### The sdlc: edition 1 pin (#174)
+
+  Step 1a of the order of work. The tool now carries the `sdlc:` edition it
+  implements, edition 1, as decision-driven-design tagged it in `v0.6.0`,
+  and the build refuses any other bytes. Nothing runs SHACL yet: the shape
+  engine comes with step 3. `product --version` reports this version, and
+  the host is otherwise unchanged.
+
+  #### Added
+
+  - **ADR-0015**, proposed. It pins the edition by its version IRI and
+    edition hash (`DDD-dec-72`, carried by `DDD-dec-91`), with the tag, its
+    tag object and commit, and each file's sha256. It states the validation
+    regime (`DDD-dec-113` E-1: the What graph merged with the ontology,
+    SHACL Core with SHACL-SPARQL, no entailment) and the severity mapping: a
+    violation is refused at write (W1, W5), a warning is a finding (W3, W4),
+    and a requirement added in a later edition enters as a warning (E-2).
+  - **The edition's files**, `ontology.ttl` and `shapes.ttl`, byte for byte
+    from the tag, embedded in `ProductCli.Vocabulary`. `SdlcEdition` gives
+    the code the version IRI, the edition hash and the two files' bytes.
+  - **The build check.** Every build of the project that embeds the edition
+    fails when the files, in order, do not hash to the pin (`PCLI0006`), and
+    when a file is missing or differs from its own sha256 (`PCLI0007`). It
+    uses MSBuild's own tasks and adds no package.
+  - **`EditionTests`**, which read the resources from the built assembly's
+    bytes, and build each failing case against changed copies, never the
+    real files.
+  - **`AGENTS.md`** names the pin and the two build errors.
