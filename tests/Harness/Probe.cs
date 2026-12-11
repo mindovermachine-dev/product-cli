@@ -68,6 +68,18 @@ internal static class Probe
         return Build("tests/fixtures/edition/ProductCli.EditionProbe.csproj", properties);
     }
 
+    /// <summary>The node-kind probe (ADR-0018 D4): the real Vocabulary sources and generator, with one plant (none if null).</summary>
+    internal static CommandResult Kinds(string? plant)
+    {
+        Dictionary<string, string> properties = [];
+        if (plant is not null)
+        {
+            properties["ProbePlant"] = plant;
+        }
+
+        return Build("tests/fixtures/kinds/ProductCli.KindsProbe.csproj", properties);
+    }
+
     private static CommandResult Build(string probe, Dictionary<string, string> properties)
     {
         string artifacts = Path.Combine(Path.GetTempPath(), "productcli-probe-" + Guid.NewGuid().ToString("N"));
