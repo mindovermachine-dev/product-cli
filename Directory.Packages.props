@@ -31,10 +31,11 @@
     <PackageVersion Include="Varve.Iri" Version="0.1.0-preview.15" Adr="0004" />
   </ItemGroup>
 
-  <ItemGroup Label="Varve: test-only (ADR-0004 D2)">
-    <!-- The Turtle parser of the Varve admission test (ProductCli.Canonical.Tests).
-         No product code parses Turtle in slice 0. -->
-    <PackageVersion Include="Varve.Turtle" Version="0.1.0-preview.15" Adr="0004" Scope="tests/" />
+  <ItemGroup Label="Varve: tests, and the build-time term index (ADR-0004 D2, ADR-0018 D3)">
+    <!-- The Turtle parser of the Varve admission test (ProductCli.Canonical.Tests),
+         and of the term index, which reads the edition at build time and ships
+         nothing (ADR-0018 D3). No shipped code parses Turtle yet. -->
+    <PackageVersion Include="Varve.Turtle" Version="0.1.0-preview.15" Adr="0004" Scope="tests/;src/ProductCli.Vocabulary.TermIndex/" />
   </ItemGroup>
 
   <ItemGroup Label="The test stack: test-only (ADR-0004 D2, named by ADR-0013 D1)">
@@ -44,6 +45,17 @@
     <!-- Property tests. Apache-2.0, no dependencies of its own; FsCheck was
          rejected for FSharp.Core (ADR-0013). -->
     <PackageVersion Include="CsCheck" Version="5.0.1" Adr="0004" Scope="tests/" />
+  </ItemGroup>
+
+  <ItemGroup Label="The node-kind generator: build-time only, never shipped (ADR-0018 D5)">
+    <!-- The Roslyn API the generator compiles against. 5.0.0 is the compiler of
+         the .NET 10 GA SDK, the oldest the pinned SDK band can load a generator
+         built for, so every SDK global.json admits runs it. MIT. Brings
+         Microsoft.CodeAnalysis.Common and, as its analyzers,
+         Microsoft.CodeAnalysis.Analyzers 3.11.0, whose extended rules
+         (EnforceExtendedAnalyzerRules) check the generator. Resolved from
+         nuget.org on 2026-12-11. -->
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" Adr="0018" Scope="src/ProductCli.Vocabulary.Generator/" />
   </ItemGroup>
 
   <ItemGroup Label="Analyzers: build-time only, never shipped (ADR-0013 D2, D3)">

@@ -29,6 +29,11 @@
     <PackageReference Include="CsCheck" />
   </ItemGroup>
 
+  <!-- PCLI0003: a package whose scope is a list (ADR-0018 D3), referenced from a path in none of it. -->
+  <ItemGroup Condition="'$(ProbePlant)' == 'out-of-scope-list'">
+    <PackageReference Include="Varve.Turtle" />
+  </ItemGroup>
+
   <!-- IL2026 and IL3050: reflection-based System.Text.Json in a library. -->
   <ItemGroup Condition="'$(ProbePlant)' == 'reflection-json'">
     <Compile Include="Plants/ReflectionJson.cs" />
