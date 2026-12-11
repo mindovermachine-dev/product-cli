@@ -14,4 +14,23 @@
     <EmbeddedResource Include="@(SdlcEditionFile)" />
   </ItemGroup>
 
+  <!-- The terms the generated writers and readers produce and consume (ADR-0002 D2: Varve in any layer). -->
+  <ItemGroup>
+    <PackageReference Include="Varve.Rdf" />
+  </ItemGroup>
+
+  <!--
+    ADR-0005, ADR-0018 D3 and D5: the node-kind generator, an analyzer-time
+    dependency only (ADR-0002 D2), and the term index, run before compile and
+    never referenced. Neither reaches this assembly's references or the binary.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="../ProductCli.Vocabulary.Generator/ProductCli.Vocabulary.Generator.csproj"
+                      OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../ProductCli.Vocabulary.TermIndex/ProductCli.Vocabulary.TermIndex.csproj"
+                      ReferenceOutputAssembly="false" Private="false" />
+  </ItemGroup>
+
+  <Import Project="Kinds/kinds.targets" />
+
 </Project>
