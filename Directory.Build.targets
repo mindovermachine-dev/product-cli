@@ -17,6 +17,14 @@
     <ProductCliPolicyPath Condition="'$(ProductCliPolicyPath)' == ''">$(_ProductCliPath)</ProductCliPolicyPath>
     <ProductCliIsProductCode Condition="$(ProductCliPolicyPath.StartsWith('src/'))">true</ProductCliIsProductCode>
     <ProductCliIsLibrary Condition="'$(ProductCliIsProductCode)' == 'true' and '$(OutputType)' == 'Library'">true</ProductCliIsLibrary>
+    <!--
+      ADR-0018 D5: a build-time project (ProductCliBuildTime) runs in the build
+      and never reaches the binary: the node-kind generator, an analyzer
+      reference, and the term index, run and never referenced. It is product
+      code for every check but the AOT and trim settings, which a
+      netstandard2.0 analyzer cannot carry and a build-time tool does not need.
+    -->
+    <ProductCliIsShippedLibrary Condition="'$(ProductCliIsLibrary)' == 'true' and '$(ProductCliBuildTime)' != 'true'">true</ProductCliIsShippedLibrary>
     <ProductCliIsTest Condition="$(ProductCliPolicyPath.StartsWith('tests/'))">true</ProductCliIsTest>
   </PropertyGroup>
 
@@ -27,12 +35,12 @@
     body, so no project can turn them off. The host sets PublishAot, which
     turns on the same analyzers.
   -->
-  <PropertyGroup Condition="'$(ProductCliIsLibrary)' == 'true'">
+  <PropertyGroup Condition="'$(ProductCliIsShippedLibrary)' == 'true'">
     <IsAotCompatible>true</IsAotCompatible>
     <IsTrimmable>true</IsTrimmable>
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(ProductCliIsProductCode)' == 'true'">
+  <PropertyGroup Condition="'$(ProductCliIsProductCode)' == 'true' and '$(ProductCliBuildTime)' != 'true'">
     <EnableAotAnalyzer>true</EnableAotAnalyzer>
     <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
     <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
@@ -107,7 +115,11 @@
       <_ProductCliScoped Include="@(PackageVersion)" Condition="'%(PackageVersion.Scope)' != ''" />
       <_ProductCliScopedUnused Include="@(_ProductCliScoped)" Exclude="@(PackageReference)" />
       <_ProductCliScopedUsed Include="@(_ProductCliScoped)" Exclude="@(_ProductCliScopedUnused)" />
-      <_ProductCliScopedUsed Update="@(_ProductCliScopedUsed)" InScope="$(ProductCliPolicyPath.StartsWith('%(Scope)'))" />
+      <!-- Scope= is a list of path prefixes, separated by ';' (ADR-0018 D3). An entry is in scope when one prefix matches. -->
+      <_ProductCliScopePrefix Include="%(_ProductCliScopedUsed.Scope)" Entry="%(_ProductCliScopedUsed.Identity)" />
+      <_ProductCliScopePrefix Update="@(_ProductCliScopePrefix)" InScope="$(ProductCliPolicyPath.StartsWith('%(Identity)'))" />
+      <_ProductCliInScope Include="@(_ProductCliScopePrefix->'%(Entry)')" Condition="'%(InScope)' == 'True'" />
+      <_ProductCliOutOfScope Include="@(_ProductCliScopedUsed)" Exclude="@(_ProductCliInScope)" />
     </ItemGroup>
 
     <Error Condition="'%(PackageVersion.Adr)' == ''"
@@ -120,10 +132,10 @@
            File="%(_ProductCliDangling.DefinedIn)"
            Text="PackageVersion '%(_ProductCliDangling.PackageId)' cites Adr=&quot;%(_ProductCliDangling.Identity)&quot;, and docs/decisions/ holds no ADR-%(_ProductCliDangling.Identity)-*.md (ADR-0013 D4)." />
 
-    <Error Condition="'%(_ProductCliScopedUsed.InScope)' == 'False'"
+    <Error Condition="'@(_ProductCliOutOfScope)' != ''"
            Code="PCLI0003"
            File="$(MSBuildProjectFullPath)"
-           Text="$(MSBuildProjectName) ($(ProductCliPolicyPath)) references '%(_ProductCliScopedUsed.Identity)', whose register entry is scoped to %(_ProductCliScopedUsed.Scope) (ADR-0013 D4)." />
+           Text="$(MSBuildProjectName) ($(ProductCliPolicyPath)) references '%(_ProductCliOutOfScope.Identity)', whose register entry is scoped to %(_ProductCliOutOfScope.Scope) (ADR-0013 D4)." />
 
     <Error Condition="'$(ProductCliIsLibrary)' == 'true' and (!Exists('$(MSBuildProjectDirectory)/PublicAPI.Shipped.txt') or !Exists('$(MSBuildProjectDirectory)/PublicAPI.Unshipped.txt'))"
            Code="PCLI0004"
