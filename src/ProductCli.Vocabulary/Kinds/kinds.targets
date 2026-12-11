@@ -1,0 +1,39 @@
+<Project>
+
+  <!--
+    ADR-0018 D3: the term table. Before compile, the term index reads the
+    embedded edition (@(SdlcEditionFile), ADR-0015) with Varve.Turtle and
+    writes obj/<Configuration>/sdlc-terms.txt, which the node-kind generator
+    reads as an additional file. It runs when the edition or the term index
+    changes, and is never committed.
+  -->
+  <PropertyGroup>
+    <ProductCliTermTable>$(MSBuildProjectDirectory)/$(BaseIntermediateOutputPath)$(Configuration)/sdlc-terms.txt</ProductCliTermTable>
+    <ProductCliTermIndexProject>$(MSBuildThisFileDirectory)../../ProductCli.Vocabulary.TermIndex/ProductCli.Vocabulary.TermIndex.csproj</ProductCliTermIndexProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="$(ProductCliTermTable)" />
+  </ItemGroup>
+
+  <Target Name="ProductCliTermIndexPath">
+    <MSBuild Projects="$(ProductCliTermIndexProject)" Targets="GetTargetPath" Properties="Configuration=$(Configuration)">
+      <Output TaskParameter="TargetOutputs" ItemName="_ProductCliTermIndex" />
+    </MSBuild>
+  </Target>
+
+  <Target Name="ProductCliTermIndex"
+          BeforeTargets="CoreCompile;GenerateMSBuildEditorConfigFileCore"
+          DependsOnTargets="ProductCliTermIndexPath"
+          Inputs="@(SdlcEditionFile);@(_ProductCliTermIndex)"
+          Outputs="$(ProductCliTermTable)">
+    <PropertyGroup>
+      <_ProductCliDotnet>$(DOTNET_HOST_PATH)</_ProductCliDotnet>
+      <_ProductCliDotnet Condition="'$(_ProductCliDotnet)' == ''">dotnet</_ProductCliDotnet>
+      <_ProductCliOntology>@(SdlcEditionFile->WithMetadataValue('Constant', 'OntologyResource')->'%(FullPath)')</_ProductCliOntology>
+      <_ProductCliShapes>@(SdlcEditionFile->WithMetadataValue('Constant', 'ShapesResource')->'%(FullPath)')</_ProductCliShapes>
+    </PropertyGroup>
+    <Exec Command="&quot;$(_ProductCliDotnet)&quot; &quot;@(_ProductCliTermIndex->'%(FullPath)')&quot; &quot;$(ProductCliTermTable)&quot; &quot;$(_ProductCliOntology)&quot; &quot;$(_ProductCliShapes)&quot;" />
+  </Target>
+
+</Project>
