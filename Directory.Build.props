@@ -82,6 +82,8 @@
   -->
   <PropertyGroup>
     <ArchFamily>ProductCli</ArchFamily>
+    <!-- The decision sets [Contract] and [DomainModel] cite (ADR-0013, Consequences; ADR-0018 D6). -->
+    <DdLedgerDirectory>$(ProductCliRoot)docs/decision-sets</DdLedgerDirectory>
   </PropertyGroup>
 
   <ItemGroup>
