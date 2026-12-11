@@ -1,0 +1,57 @@
+format: 1
+version: v0.8.0-preview.7
+title: One record per node kind — the generated writer, reader and registry
+date: 2026-12-11
+basis:
+  - issue: 182
+  - definition: mindovermachine-dev/decision-driven-design@4439825
+  - definition-ruling: D1.1
+  - definition-ruling: D1.9
+  - decision: DDD-dec-125 R-2
+  - decision: DDD-dec-125 R-8
+  - sdlc-edition: https://decision-driven-design.dk/ns/sdlc/1, sha256:a2006d9da588586bbf7ac19b3eec4861ff5a1aec0006a61784e9e0d842672f29
+  - adr: "0005"
+  - adr: "0018"
+summary: |
+  ### Node-kind records and the generator (#182)
+
+  Step 4a of the order of work. Each of the 33 node kinds of `sdlc:`
+  edition 1 is one C# record, and a source generator emits from them the
+  RDF writer, the reader, the kind registry and each kind's shape binding.
+  No verb uses them yet: `domain new` arrives in step 4c. `product --version`
+  reports this version, and the host is otherwise unchanged.
+
+  #### Added
+
+  - **ADR-0018**, proposed. It names the kinds (every class below
+    `sdlc:WhatElement`), R-2's six added kinds and what has no kind, the
+    build-time term index, the generator's build errors (`PCLI0100` to
+    `PCLI0105`), the base record's contract, and supersedes one sentence of
+    ADR-0005 D3.
+  - **`ProductCli.Vocabulary.TermIndex`**, a build-time program that reads
+    the embedded edition with `Varve.Turtle` and writes a term table under
+    `obj/`, and **`ProductCli.Vocabulary.Generator`**, the incremental
+    generator that reads the records and that table. Neither ships.
+  - **The records**, under `ProductCli.Vocabulary.Kinds`, with `WhatElement`
+    as their base, the value records of `DDD-dec-63` §4, `WhatGraph.Write`
+    and `WhatGraph.Read`, and `KindRegistry`, with the 23 `domain new`
+    names of chapter 3.
+  - **A value object's own fields** are `Field` records within it, the
+    first half of #59. Typing a field by a value object is a vocabulary
+    proposal to decision-driven-design.
+  - **The decision set** `docs/decision-sets/node-kinds.md`, which the base
+    record's `[Contract]` and the domain model cite. The build fails until
+    both decisions are accepted.
+  - **Tests**: the v0.6.0 `acme-shop` fixture read and written back to its
+    canonical bytes and graph hash, property-based round trips of every
+    kind, read refusals, the registry, and each generator error built
+    against a probe.
+
+  #### Changed
+
+  - `Varve.Turtle`'s `Scope=` is a list, and admits the term index;
+    `PCLI0003` reads it as one.
+  - `Microsoft.CodeAnalysis.CSharp` 5.0.0 is in the register, scoped to the
+    generator (ADR-0018 D5).
+  - **`AGENTS.md`** names the two build-time projects, the generator's
+    errors and the decision sets.
