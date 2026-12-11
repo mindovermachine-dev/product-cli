@@ -18,5 +18,6 @@
     <Project Path="tests/ProductCli.Runner.Tests/ProductCli.Runner.Tests.csproj" />
     <Project Path="tests/ProductCli.Session.Tests/ProductCli.Session.Tests.csproj" />
     <Project Path="tests/ProductCli.Host.Tests/ProductCli.Host.Tests.csproj" />
+    <Project Path="tests/ProductCli.Lift.Tests/ProductCli.Lift.Tests.csproj" />
   </Folder>
 </Solution>

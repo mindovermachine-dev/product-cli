@@ -1,0 +1,4159 @@
+{
+  "format": "product-cli/lift-map/1",
+  "adr": "ADR-0016",
+  "input": {
+    "repository": "mindovermachine-dev/product-cli",
+    "tag": "rust-final",
+    "commit": "70395dfe317cb9a00665433813766ca763f3c58a",
+    "path": ".product/products/product-cli/product-cli.ttl",
+    "command": "product domain export --product product-cli",
+    "graphHash": "sha256:ad855b900abd76bdc8a26d91ce995e267856dad8c47d15e1ee509f41c5d07e06",
+    "triples": 1412,
+    "subjects": 289,
+    "blankNodes": 32
+  },
+  "edition": {
+    "versionIRI": "https://decision-driven-design.dk/ns/sdlc/1",
+    "hash": "sha256:a2006d9da588586bbf7ac19b3eec4861ff5a1aec0006a61784e9e0d842672f29"
+  },
+  "product": {
+    "iri": "https://decision-driven-design.dk/products/product-cli",
+    "key": {
+      "iri": "https://productframework.org/product/product-cli#pf-product"
+    }
+  },
+  "terms": [
+    {
+      "pf": "https://productframework.org/ns#Aio",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#AIO",
+      "rule": "vocabulary",
+      "reason": "an AIO is vocabulary, not an element (D1.21, Q3; DDD-dec-125 R-2): each subject is a vocabulary row"
+    },
+    {
+      "pf": "https://productframework.org/ns#ApplicationRoot",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#SystemRoot",
+      "rule": "rename",
+      "reason": "schema/'s ApplicationRoot, renamed; one per system (§3.2.4)"
+    },
+    {
+      "pf": "https://productframework.org/ns#BoundedContext",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#BoundedContext",
+      "rule": "rename",
+      "reason": "the same kind under sdlc: (what.md appendix)"
+    },
+    {
+      "pf": "https://productframework.org/ns#Command",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#Command",
+      "rule": "rename",
+      "reason": "the same kind under sdlc: (what.md appendix)"
+    },
+    {
+      "pf": "https://productframework.org/ns#ContextMapping",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#ContextMapping",
+      "rule": "rename",
+      "reason": "the same kind under sdlc: (what.md appendix)"
+    },
+    {
+      "pf": "https://productframework.org/ns#ContextOfUse",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#ContextOfUse",
+      "rule": "rename",
+      "reason": "the same kind under sdlc: (what.md appendix)"
+    },
+    {
+      "pf": "https://productframework.org/ns#Entity",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "rule": "rename",
+      "reason": "the same kind under sdlc: (what.md appendix)"
+    },
+    {
+      "pf": "https://productframework.org/ns#Event",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#Event",
+      "rule": "rename",
+      "reason": "the same kind under sdlc: (what.md appendix)"
+    },
+    {
+      "pf": "https://productframework.org/ns#Flow",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#Flow",
+      "rule": "rename",
+      "reason": "the same kind under sdlc: (what.md appendix)"
+    },
+    {
+      "pf": "https://productframework.org/ns#Invariant",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "rule": "rename",
+      "reason": "the same kind under sdlc: (what.md appendix)"
+    },
+    {
+      "pf": "https://productframework.org/ns#Journey",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#Journey",
+      "rule": "rename",
+      "reason": "the same kind under sdlc: (what.md appendix)"
+    },
+    {
+      "pf": "https://productframework.org/ns#Product",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#Product",
+      "rule": "rename",
+      "reason": "the same kind under sdlc: (what.md appendix)"
+    },
+    {
+      "pf": "https://productframework.org/ns#QualityDemand",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#QualityDemand",
+      "rule": "class-by-value",
+      "reason": "§3.6: a quality demand is one of two kinds; the kind is read from pf:demandKind",
+      "by": "https://productframework.org/ns#demandKind",
+      "values": {
+        "runtime-bound": "https://decision-driven-design.dk/ns/sdlc#RuntimeBound",
+        "architectural": "https://decision-driven-design.dk/ns/sdlc#ArchitecturalConstraint"
+      }
+    },
+    {
+      "pf": "https://productframework.org/ns#ReadModel",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#View",
+      "rule": "rename",
+      "reason": "schema/'s ReadModel, renamed to the §3.2.0 block name (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#Relation",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "rule": "rename",
+      "reason": "the same kind under sdlc: (what.md appendix)"
+    },
+    {
+      "pf": "https://productframework.org/ns#System",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#System",
+      "rule": "rename",
+      "reason": "the same kind under sdlc: (what.md appendix)"
+    },
+    {
+      "pf": "https://productframework.org/ns#Trigger",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#Trigger",
+      "rule": "rename",
+      "reason": "the same kind under sdlc: (what.md appendix)"
+    },
+    {
+      "pf": "https://productframework.org/ns#ValueObject",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#ValueObject",
+      "rule": "rename",
+      "reason": "the same kind under sdlc: (what.md appendix)"
+    },
+    {
+      "pf": "https://productframework.org/ns#WcagCriterion",
+      "rule": "vocabulary",
+      "reason": "a WCAG criterion is a W3C IRI, not an element (D1.21, Q3; what.md §3.2.3): each subject is a vocabulary row"
+    },
+    {
+      "pf": "https://productframework.org/ns#WireframeStep",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#UIStep",
+      "rule": "rename",
+      "reason": "schema/'s WireframeStep, renamed to the §3.2.1 term (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#attrName",
+      "sdlc": "http://www.w3.org/2000/01/rdf-schema#label",
+      "rule": "rename",
+      "reason": "a field's name is its rdfs:label (D1.21)"
+    },
+    {
+      "pf": "https://productframework.org/ns#attrType",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#fieldType",
+      "rule": "value-map",
+      "reason": "the single datatype vocabulary (§3.2; FieldShape)",
+      "values": {
+        "string": "http://www.w3.org/2001/XMLSchema#string",
+        "boolean": "http://www.w3.org/2001/XMLSchema#boolean",
+        "date": "http://www.w3.org/2001/XMLSchema#date"
+      }
+    },
+    {
+      "pf": "https://productframework.org/ns#bound",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#bound",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#boundedBy",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#within",
+      "rule": "within-reversed",
+      "reason": "an ownership edge, read from the owned side: the quality demand is within the system (D1.21; DDD-dec-64 P-2)"
+    },
+    {
+      "pf": "https://productframework.org/ns#cardinality",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#cardinality",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#changes",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#changes",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#command",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#command",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#composesFlow",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#composesFlow",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#contains",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#inFlow",
+      "rule": "contains-step",
+      "reason": "a UI step in a flow is sdlc:inFlow, read from the step; the flow's other members are dropped, as the step's interactions carry them (Q4)"
+    },
+    {
+      "pf": "https://productframework.org/ns#crossesVia",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#crossesVia",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#definition",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#definition",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#dimension",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#dimension",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#emits",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#emits",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#from",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#relates",
+      "rule": "rename",
+      "reason": "an end of a relation (ontology.ttl sdlc:relates)"
+    },
+    {
+      "pf": "https://productframework.org/ns#hasAttribute",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#within",
+      "rule": "blank-node-element",
+      "reason": "each node becomes an sdlc:Field within its owner (D1.21; DDD-dec-64 P-3)",
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Field"
+    },
+    {
+      "pf": "https://productframework.org/ns#inContext",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#within",
+      "rule": "within",
+      "reason": "an ownership edge; sdlc:within is the single containment edge (D1.21; DDD-dec-64 P-2)"
+    },
+    {
+      "pf": "https://productframework.org/ns#intent",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#intent",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#isAggregateRoot",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#isAggregateRoot",
+      "rule": "value-map",
+      "reason": "is-aggregate-root is an xsd:boolean (EntityShape)",
+      "values": {
+        "true": "\"true\"^^<http://www.w3.org/2001/XMLSchema#boolean>",
+        "false": "\"false\"^^<http://www.w3.org/2001/XMLSchema#boolean>"
+      }
+    },
+    {
+      "pf": "https://productframework.org/ns#issues",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#issues",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#journeyOf",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#within",
+      "rule": "within",
+      "reason": "an ownership edge; sdlc:within is the single containment edge (D1.21; DDD-dec-64 P-2)"
+    },
+    {
+      "pf": "https://productframework.org/ns#mapsTo",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#mapsTo",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#measuredBy",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#measuredBy",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#mustSatisfy",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#mustSatisfy",
+      "rule": "rename",
+      "reason": "a WCAG criterion by its W3C IRI; on an AIO it moves to the interactions typed by that AIO (D1.21 Q4; what.md §3.2.3)"
+    },
+    {
+      "pf": "https://productframework.org/ns#navigatesFromRoot",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#navigatesFromRoot",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#offers",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#within",
+      "rule": "blank-node-element",
+      "reason": "each node becomes an sdlc:Interaction within its UI step (D1.21; what.md §3.2.1)",
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Interaction"
+    },
+    {
+      "pf": "https://productframework.org/ns#ownsDomain",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#within",
+      "rule": "within-via-authored-domain",
+      "reason": "an ownership edge (D1.21); the input has no domain, so each bounded context is within the authored domain that is within P (authored rows; BoundedContextShape)"
+    },
+    {
+      "pf": "https://productframework.org/ns#ownsSystem",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#within",
+      "rule": "within-reversed",
+      "reason": "an ownership edge, read from the owned side: the system is within the product (D1.21; DDD-dec-64 P-2)"
+    },
+    {
+      "pf": "https://productframework.org/ns#projection",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#projection",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#purpose",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#purpose",
+      "rule": "by-subject-kind",
+      "reason": "sdlc:purpose on the product and systems; on a bounded context it is the definition BoundedContextDefinitionShape asks for",
+      "values": {
+        "https://decision-driven-design.dk/ns/sdlc#BoundedContext": "https://decision-driven-design.dk/ns/sdlc#definition",
+        "https://decision-driven-design.dk/ns/sdlc#Product": "https://decision-driven-design.dk/ns/sdlc#purpose",
+        "https://decision-driven-design.dk/ns/sdlc#System": "https://decision-driven-design.dk/ns/sdlc#purpose"
+      }
+    },
+    {
+      "pf": "https://productframework.org/ns#rationale",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#rationale",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#rootsAt",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#within",
+      "rule": "within-reversed",
+      "reason": "the system root is within the system that roots at it (ADR-0016, D-4 of the lift's containment rules; ontology.ttl SystemRoot)"
+    },
+    {
+      "pf": "https://productframework.org/ns#source",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#source",
+      "rule": "value-map",
+      "reason": "a trigger's source is one of three individuals (§3.2.0)",
+      "values": {
+        "user": "https://decision-driven-design.dk/ns/sdlc#sourceUser",
+        "external": "https://decision-driven-design.dk/ns/sdlc#sourceExternal",
+        "automated": "https://decision-driven-design.dk/ns/sdlc#sourceAutomated"
+      }
+    },
+    {
+      "pf": "https://productframework.org/ns#statement",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#statement",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#surfaces",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#within",
+      "rule": "blank-node-element",
+      "reason": "each node becomes an sdlc:Interaction within its UI step (D1.21; what.md §3.2.1)",
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Interaction"
+    },
+    {
+      "pf": "https://productframework.org/ns#systemKind",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#systemKind",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#systemOf",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#within",
+      "rule": "within",
+      "reason": "an ownership edge; sdlc:within is the single containment edge (D1.21; DDD-dec-64 P-2)"
+    },
+    {
+      "pf": "https://productframework.org/ns#targets",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#targets",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#targetsClass",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#targetsClass",
+      "rule": "value-map",
+      "reason": "an interaction class is an individual (§3.2.2)",
+      "values": {
+        "gui": "https://decision-driven-design.dk/ns/sdlc#GUI",
+        "tui": "https://decision-driven-design.dk/ns/sdlc#TUI"
+      }
+    },
+    {
+      "pf": "https://productframework.org/ns#targetsPlatform",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#targetsContext",
+      "rule": "derivation:D-9",
+      "reason": "platform is a context dimension; each literal becomes a derived sdlc:ContextOfUse within the system (D1.21, as amended 2026-11-12)"
+    },
+    {
+      "pf": "https://productframework.org/ns#to",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#relates",
+      "rule": "rename",
+      "reason": "an end of a relation (ontology.ttl sdlc:relates)"
+    },
+    {
+      "pf": "https://productframework.org/ns#transitionsTo",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#transitionsTo",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#translatesFrom",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#translatesFrom",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#typedAs",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#typedAs",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#ubiquitousTerm",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#ubiquitousTerm",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    },
+    {
+      "pf": "https://productframework.org/ns#watches",
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#watches",
+      "rule": "rename",
+      "reason": "the same term under sdlc: (ontology.ttl)"
+    }
+  ],
+  "drops": [
+    {
+      "pf": "https://productframework.org/ns#Cio",
+      "reason": "How: a concrete control is a How binding (D1.21; DDD-dec-57)"
+    },
+    {
+      "pf": "https://productframework.org/ns#DesignSystem",
+      "reason": "How or catalogue: a design system is a package with its own genesis (D1.21; DDD-dec-57)"
+    },
+    {
+      "pf": "https://productframework.org/ns#ReificationRule",
+      "reason": "How: reification rules become the obligation and How bindings (D1.21; what.md appendix)"
+    },
+    {
+      "pf": "https://productframework.org/ns#appliesTo",
+      "reason": "no sdlc: counterpart (Q4); read by derivation D-2 before it is dropped"
+    },
+    {
+      "pf": "https://productframework.org/ns#constrains",
+      "reason": "points at two IRIs that are not subjects of the input (Q4)"
+    },
+    {
+      "pf": "https://productframework.org/ns#contextValue",
+      "reason": "no sdlc: counterpart; the context's label carries its value (Q4)"
+    },
+    {
+      "pf": "https://productframework.org/ns#demandKind",
+      "reason": "read by the QualityDemand class rule, then dropped (§3.6)"
+    },
+    {
+      "pf": "https://productframework.org/ns#displays",
+      "reason": "the step's interactions carry it (Q4)"
+    },
+    {
+      "pf": "https://productframework.org/ns#hasCio",
+      "reason": "on a DesignSystem subject, which is dropped (D1.21)"
+    },
+    {
+      "pf": "https://productframework.org/ns#hasToken",
+      "reason": "How: design-system tokens (D1.21)"
+    },
+    {
+      "pf": "https://productframework.org/ns#identity",
+      "reason": "no sdlc: counterpart (Q4)"
+    },
+    {
+      "pf": "https://productframework.org/ns#level",
+      "reason": "W3C's data, on a WCAG subject, which is vocabulary (Q4)"
+    },
+    {
+      "pf": "https://productframework.org/ns#mappingKind",
+      "reason": "strategic pattern kinds are How (DDD-dec-113 E-8; Q4)"
+    },
+    {
+      "pf": "https://productframework.org/ns#means",
+      "reason": "on an AIO subject, which is vocabulary (Q3, Q4)"
+    },
+    {
+      "pf": "https://productframework.org/ns#projects",
+      "reason": "its meaning changed: pf:projects is View to Entity, sdlc:projects is View to Event; the events are authored rows (Q1, Q4)"
+    },
+    {
+      "pf": "https://productframework.org/ns#reifies",
+      "reason": "on a ReificationRule subject, which is dropped (D1.21)"
+    },
+    {
+      "pf": "https://productframework.org/ns#satisfied",
+      "reason": "a stored verdict (DDD-dec-52; Q4)"
+    },
+    {
+      "pf": "https://productframework.org/ns#scopes",
+      "reason": "the same edge as pf:boundedBy, read from the other side; it agrees on every quality demand of the input"
+    },
+    {
+      "pf": "https://productframework.org/ns#style",
+      "reason": "How: design-system style (D1.21)"
+    },
+    {
+      "pf": "https://productframework.org/ns#toCio",
+      "reason": "on a ReificationRule subject, which is dropped (D1.21)"
+    },
+    {
+      "pf": "https://productframework.org/ns#triggers",
+      "reason": "the step's interactions carry it (Q4)"
+    },
+    {
+      "pf": "https://productframework.org/ns#verification",
+      "reason": "W3C's data, on a WCAG subject, which is vocabulary (Q4)"
+    },
+    {
+      "pf": "https://productframework.org/ns#versionedAs",
+      "reason": "How (D1.21)"
+    }
+  ],
+  "vocabulary": [
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#aio-cart-list"
+      },
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#aioDisplayCollection",
+      "reason": "base-set AIO for 'Cart List' (display the line items)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#aio-context-selector"
+      },
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#aioSingleSelect",
+      "reason": "base-set AIO for 'Context Selector' (choose which bounded context the ER shows)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#aio-domain-er"
+      },
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#aioDisplayCollection",
+      "reason": "base-set AIO for 'Domain ER Canvas' (read one bounded context's structure: aggregates, entities, value objects, invariants)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#aio-flow-chips"
+      },
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#aioSingleSelect",
+      "reason": "base-set AIO for 'Flow Chips' (choose which flow the swimlanes show)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#aio-kind-filter"
+      },
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#aioMultiSelect",
+      "reason": "base-set AIO for 'Kind Filter' (toggle node kinds in and out of the swimlanes)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#aio-live-indicator"
+      },
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#aioDisplayValue",
+      "reason": "base-set AIO for 'Live Indicator' (announce that the graph changed and the view refreshed)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#aio-nav-tabs"
+      },
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#aioNavigate",
+      "reason": "base-set AIO for 'View Tabs' (switch between the Systems, Domain and Flows views)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#aio-node-detail"
+      },
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#aioDisplayValue",
+      "reason": "base-set AIO for 'Node Detail' (inspect one node's fields and edges)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#aio-pay-button"
+      },
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#aioTriggerAction",
+      "reason": "base-set AIO for 'Pay Button' (commit the purchase)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#aio-quantity"
+      },
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#aioNumericEntry",
+      "reason": "base-set AIO for 'Quantity Stepper' (adjust an integer count)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#aio-swimlanes"
+      },
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#aioDisplayCollection",
+      "reason": "base-set AIO for 'Event-Model Swimlanes' (read one flow as trigger/command/view/event lanes over time)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#aio-systems-map"
+      },
+      "sdlc": "https://decision-driven-design.dk/ns/sdlc#aioDisplayCollection",
+      "reason": "base-set AIO for 'Systems Map' (survey the product boundary: domains, systems, journeys)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#wcag-contrast"
+      },
+      "sdlc": "https://www.w3.org/TR/WCAG22/#contrast-minimum",
+      "reason": "WCAG 2.2 success criterion '1.4.3 Contrast (Minimum)'"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#wcag-label"
+      },
+      "sdlc": "https://www.w3.org/TR/WCAG22/#labels-or-instructions",
+      "reason": "WCAG 2.2 success criterion '3.3.2 Labels or Instructions'"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#wcag-view-contrast"
+      },
+      "sdlc": "https://www.w3.org/TR/WCAG22/#contrast-minimum",
+      "reason": "WCAG 2.2 success criterion '1.4.3 Contrast (Minimum)'"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#wcag-view-focus"
+      },
+      "sdlc": "https://www.w3.org/TR/WCAG22/#focus-visible",
+      "reason": "WCAG 2.2 success criterion '2.4.7 Focus Visible'"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#wcag-view-keyboard"
+      },
+      "sdlc": "https://www.w3.org/TR/WCAG22/#keyboard",
+      "reason": "WCAG 2.2 success criterion '2.1.1 Keyboard'"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#wcag-view-status"
+      },
+      "sdlc": "https://www.w3.org/TR/WCAG22/#status-messages",
+      "reason": "WCAG 2.2 success criterion '4.1.3 Status Messages'"
+    }
+  ],
+  "droppedSubjects": [
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cio-button"
+      },
+      "reason": "Cio is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cio-card"
+      },
+      "reason": "Cio is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cio-checkbox"
+      },
+      "reason": "Cio is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cio-chip"
+      },
+      "reason": "Cio is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cio-detail-panel"
+      },
+      "reason": "Cio is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cio-dropdown"
+      },
+      "reason": "Cio is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cio-list"
+      },
+      "reason": "Cio is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cio-live-dot"
+      },
+      "reason": "Cio is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cio-stepper"
+      },
+      "reason": "Cio is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cio-swimlane"
+      },
+      "reason": "Cio is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cio-tab"
+      },
+      "reason": "Cio is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ds-shop"
+      },
+      "reason": "DesignSystem is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ds-view"
+      },
+      "reason": "DesignSystem is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-session-inphase-phase"
+      },
+      "reason": "§3.1: a relation connects two entities, and vo-session-phase is a value object (ruling Q-B on #169, 2026-12-11)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rr-list"
+      },
+      "reason": "ReificationRule is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rr-pay"
+      },
+      "reason": "ReificationRule is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rr-qty"
+      },
+      "reason": "ReificationRule is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rr-view-chips"
+      },
+      "reason": "ReificationRule is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rr-view-context"
+      },
+      "reason": "ReificationRule is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rr-view-detail"
+      },
+      "reason": "ReificationRule is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rr-view-er"
+      },
+      "reason": "ReificationRule is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rr-view-filter"
+      },
+      "reason": "ReificationRule is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rr-view-lanes"
+      },
+      "reason": "ReificationRule is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rr-view-live"
+      },
+      "reason": "ReificationRule is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rr-view-map"
+      },
+      "reason": "ReificationRule is How or catalogue (D1.21; DDD-dec-57)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rr-view-tabs"
+      },
+      "reason": "ReificationRule is How or catalogue (D1.21; DDD-dec-57)"
+    }
+  ],
+  "elements": [
+    {
+      "key": {
+        "authored": "domain-bookstore"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Domain",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN02F687BVD3GAYH02"
+    },
+    {
+      "key": {
+        "authored": "domain-product-modelling"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Domain",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN05G0P1RSA7CRDEHB"
+    },
+    {
+      "key": {
+        "derived": "D-9",
+        "system": "https://productframework.org/product/product-cli#product-view",
+        "value": "web"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#ContextOfUse",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN05ZEYJ2PFW7QDMEN",
+      "label": "web"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#e-howcontract",
+        "predicate": "https://productframework.org/ns#hasAttribute",
+        "description": [
+          [
+            "https://productframework.org/ns#attrName",
+            "\"archetype\""
+          ],
+          [
+            "https://productframework.org/ns#attrType",
+            "\"string\""
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Field",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN07Q5F6Z7WY3TNH3C",
+      "label": "archetype"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#e-relation",
+        "predicate": "https://productframework.org/ns#hasAttribute",
+        "description": [
+          [
+            "https://productframework.org/ns#attrName",
+            "\"cardinality\""
+          ],
+          [
+            "https://productframework.org/ns#attrType",
+            "\"string\""
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Field",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN085YDWM7CYFSFKXX",
+      "label": "cardinality"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#e-entity",
+        "predicate": "https://productframework.org/ns#hasAttribute",
+        "description": [
+          [
+            "https://productframework.org/ns#attrName",
+            "\"definition\""
+          ],
+          [
+            "https://productframework.org/ns#attrType",
+            "\"string\""
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Field",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN0CRSWZH6DNN1J6T1",
+      "label": "definition"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#e-entity",
+        "predicate": "https://productframework.org/ns#hasAttribute",
+        "description": [
+          [
+            "https://productframework.org/ns#attrName",
+            "\"identity\""
+          ],
+          [
+            "https://productframework.org/ns#attrType",
+            "\"string\""
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Field",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN0DCWW0ETTKPMVEPC",
+      "label": "identity"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#e-entity",
+        "predicate": "https://productframework.org/ns#hasAttribute",
+        "description": [
+          [
+            "https://productframework.org/ns#attrName",
+            "\"isAggregateRoot\""
+          ],
+          [
+            "https://productframework.org/ns#attrType",
+            "\"boolean\""
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Field",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN0J22JQBQ2WAV24R1",
+      "label": "isAggregateRoot"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#e-contextmapping",
+        "predicate": "https://productframework.org/ns#hasAttribute",
+        "description": [
+          [
+            "https://productframework.org/ns#attrName",
+            "\"kind\""
+          ],
+          [
+            "https://productframework.org/ns#attrType",
+            "\"string\""
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Field",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN0R5M1P46EZKTG6GN",
+      "label": "kind"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#e-contextmapping",
+        "predicate": "https://productframework.org/ns#hasAttribute",
+        "description": [
+          [
+            "https://productframework.org/ns#attrName",
+            "\"rationale\""
+          ],
+          [
+            "https://productframework.org/ns#attrType",
+            "\"string\""
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Field",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN10002HDZAHWJ1D2E",
+      "label": "rationale"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#e-relation",
+        "predicate": "https://productframework.org/ns#hasAttribute",
+        "description": [
+          [
+            "https://productframework.org/ns#attrName",
+            "\"rationale\""
+          ],
+          [
+            "https://productframework.org/ns#attrType",
+            "\"string\""
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Field",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN14HSX3E9T75BYWKT",
+      "label": "rationale"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#e-topdecision",
+        "predicate": "https://productframework.org/ns#hasAttribute",
+        "description": [
+          [
+            "https://productframework.org/ns#attrName",
+            "\"rationale\""
+          ],
+          [
+            "https://productframework.org/ns#attrType",
+            "\"string\""
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Field",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN1732Z9A1X9VDG4PC",
+      "label": "rationale"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#e-session",
+        "predicate": "https://productframework.org/ns#hasAttribute",
+        "description": [
+          [
+            "https://productframework.org/ns#attrName",
+            "\"session-id\""
+          ],
+          [
+            "https://productframework.org/ns#attrType",
+            "\"string\""
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Field",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN1FEGZPYT80ZEPCBX",
+      "label": "session-id"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#e-session",
+        "predicate": "https://productframework.org/ns#hasAttribute",
+        "description": [
+          [
+            "https://productframework.org/ns#attrName",
+            "\"started-at\""
+          ],
+          [
+            "https://productframework.org/ns#attrType",
+            "\"date\""
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Field",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN1R461XZ729Y3KY3D",
+      "label": "started-at"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#e-invariant",
+        "predicate": "https://productframework.org/ns#hasAttribute",
+        "description": [
+          [
+            "https://productframework.org/ns#attrName",
+            "\"statement\""
+          ],
+          [
+            "https://productframework.org/ns#attrType",
+            "\"string\""
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Field",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN1ZQ645J6BE8WVZTT",
+      "label": "statement"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#e-principle",
+        "predicate": "https://productframework.org/ns#hasAttribute",
+        "description": [
+          [
+            "https://productframework.org/ns#attrName",
+            "\"statement\""
+          ],
+          [
+            "https://productframework.org/ns#attrType",
+            "\"string\""
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Field",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN20M8CX3YKGYMWG01",
+      "label": "statement"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#e-session",
+        "predicate": "https://productframework.org/ns#hasAttribute",
+        "description": [
+          [
+            "https://productframework.org/ns#attrName",
+            "\"until-cap\""
+          ],
+          [
+            "https://productframework.org/ns#attrType",
+            "\"string\""
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Field",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN22YDK1RQ5WV8Z5DM",
+      "label": "until-cap"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#e-howcontract",
+        "predicate": "https://productframework.org/ns#hasAttribute",
+        "description": [
+          [
+            "https://productframework.org/ns#attrName",
+            "\"version\""
+          ],
+          [
+            "https://productframework.org/ns#attrType",
+            "\"string\""
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Field",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN23Q7T05YDQ4CAADH",
+      "label": "version"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#ws-checkout",
+        "predicate": "https://productframework.org/ns#offers",
+        "description": [
+          [
+            "https://productframework.org/ns#command",
+            "<https://productframework.org/product/product-cli#cmd-checkout>"
+          ],
+          [
+            "https://productframework.org/ns#typedAs",
+            "<https://productframework.org/product/product-cli#aio-pay-button>"
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Interaction",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN28PFD31TGRMCAXRX",
+      "label": "Pay Button"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#ws-domain-er",
+        "predicate": "https://productframework.org/ns#offers",
+        "description": [
+          [
+            "https://productframework.org/ns#command",
+            "<https://productframework.org/product/product-cli#cmd-render-view>"
+          ],
+          [
+            "https://productframework.org/ns#typedAs",
+            "<https://productframework.org/product/product-cli#aio-context-selector>"
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Interaction",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN2A946RZ485AW86EA",
+      "label": "Context Selector"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#ws-flows",
+        "predicate": "https://productframework.org/ns#offers",
+        "description": [
+          [
+            "https://productframework.org/ns#command",
+            "<https://productframework.org/product/product-cli#cmd-render-view>"
+          ],
+          [
+            "https://productframework.org/ns#typedAs",
+            "<https://productframework.org/product/product-cli#aio-flow-chips>"
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Interaction",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN2GS6XG86K283FWJQ",
+      "label": "Flow Chips"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#ws-flows",
+        "predicate": "https://productframework.org/ns#offers",
+        "description": [
+          [
+            "https://productframework.org/ns#command",
+            "<https://productframework.org/product/product-cli#cmd-render-view>"
+          ],
+          [
+            "https://productframework.org/ns#typedAs",
+            "<https://productframework.org/product/product-cli#aio-kind-filter>"
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Interaction",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN2P0Z72GBX6YKQ2KD",
+      "label": "Kind Filter"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#ws-domain-er",
+        "predicate": "https://productframework.org/ns#offers",
+        "description": [
+          [
+            "https://productframework.org/ns#command",
+            "<https://productframework.org/product/product-cli#cmd-render-view>"
+          ],
+          [
+            "https://productframework.org/ns#typedAs",
+            "<https://productframework.org/product/product-cli#aio-nav-tabs>"
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Interaction",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN2P6T4DN5Y3S3DR4C",
+      "label": "View Tabs"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#ws-flows",
+        "predicate": "https://productframework.org/ns#offers",
+        "description": [
+          [
+            "https://productframework.org/ns#command",
+            "<https://productframework.org/product/product-cli#cmd-render-view>"
+          ],
+          [
+            "https://productframework.org/ns#typedAs",
+            "<https://productframework.org/product/product-cli#aio-nav-tabs>"
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Interaction",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN2QVNBTQ94PH9FG5Y",
+      "label": "View Tabs"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#ws-systems",
+        "predicate": "https://productframework.org/ns#offers",
+        "description": [
+          [
+            "https://productframework.org/ns#command",
+            "<https://productframework.org/product/product-cli#cmd-render-view>"
+          ],
+          [
+            "https://productframework.org/ns#typedAs",
+            "<https://productframework.org/product/product-cli#aio-nav-tabs>"
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Interaction",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN2YTQBGS3B3M77DBR",
+      "label": "View Tabs"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#ws-checkout",
+        "predicate": "https://productframework.org/ns#surfaces",
+        "description": [
+          [
+            "https://productframework.org/ns#projection",
+            "<https://productframework.org/product/product-cli#rm-cart>"
+          ],
+          [
+            "https://productframework.org/ns#typedAs",
+            "<https://productframework.org/product/product-cli#aio-cart-list>"
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Interaction",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN345Y8SPC2WCWYYQC",
+      "label": "Cart List"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#ws-domain-er",
+        "predicate": "https://productframework.org/ns#surfaces",
+        "description": [
+          [
+            "https://productframework.org/ns#projection",
+            "<https://productframework.org/product/product-cli#rm-view-graph>"
+          ],
+          [
+            "https://productframework.org/ns#typedAs",
+            "<https://productframework.org/product/product-cli#aio-domain-er>"
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Interaction",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN37BWTHG7NE0DFBKH",
+      "label": "Domain ER Canvas"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#ws-domain-er",
+        "predicate": "https://productframework.org/ns#surfaces",
+        "description": [
+          [
+            "https://productframework.org/ns#projection",
+            "<https://productframework.org/product/product-cli#rm-view-graph>"
+          ],
+          [
+            "https://productframework.org/ns#typedAs",
+            "<https://productframework.org/product/product-cli#aio-live-indicator>"
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Interaction",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN3APT0NDYKBF4XR3B",
+      "label": "Live Indicator"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#ws-flows",
+        "predicate": "https://productframework.org/ns#surfaces",
+        "description": [
+          [
+            "https://productframework.org/ns#projection",
+            "<https://productframework.org/product/product-cli#rm-view-graph>"
+          ],
+          [
+            "https://productframework.org/ns#typedAs",
+            "<https://productframework.org/product/product-cli#aio-live-indicator>"
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Interaction",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN3FM3CH4XF9YD0CK2",
+      "label": "Live Indicator"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#ws-systems",
+        "predicate": "https://productframework.org/ns#surfaces",
+        "description": [
+          [
+            "https://productframework.org/ns#projection",
+            "<https://productframework.org/product/product-cli#rm-view-graph>"
+          ],
+          [
+            "https://productframework.org/ns#typedAs",
+            "<https://productframework.org/product/product-cli#aio-live-indicator>"
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Interaction",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN3GNKRQTXA4JDGCX4",
+      "label": "Live Indicator"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#ws-domain-er",
+        "predicate": "https://productframework.org/ns#surfaces",
+        "description": [
+          [
+            "https://productframework.org/ns#projection",
+            "<https://productframework.org/product/product-cli#rm-view-graph>"
+          ],
+          [
+            "https://productframework.org/ns#typedAs",
+            "<https://productframework.org/product/product-cli#aio-node-detail>"
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Interaction",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN43HXWFMRZFNK5C0K",
+      "label": "Node Detail"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#ws-flows",
+        "predicate": "https://productframework.org/ns#surfaces",
+        "description": [
+          [
+            "https://productframework.org/ns#projection",
+            "<https://productframework.org/product/product-cli#rm-view-graph>"
+          ],
+          [
+            "https://productframework.org/ns#typedAs",
+            "<https://productframework.org/product/product-cli#aio-node-detail>"
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Interaction",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN43KMBCGMPWXT871V",
+      "label": "Node Detail"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#ws-systems",
+        "predicate": "https://productframework.org/ns#surfaces",
+        "description": [
+          [
+            "https://productframework.org/ns#projection",
+            "<https://productframework.org/product/product-cli#rm-view-graph>"
+          ],
+          [
+            "https://productframework.org/ns#typedAs",
+            "<https://productframework.org/product/product-cli#aio-node-detail>"
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Interaction",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN467YMHM8EM260CY1",
+      "label": "Node Detail"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#ws-flows",
+        "predicate": "https://productframework.org/ns#surfaces",
+        "description": [
+          [
+            "https://productframework.org/ns#projection",
+            "<https://productframework.org/product/product-cli#rm-view-graph>"
+          ],
+          [
+            "https://productframework.org/ns#typedAs",
+            "<https://productframework.org/product/product-cli#aio-swimlanes>"
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Interaction",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN47BTW2ETX9C2263F",
+      "label": "Event-Model Swimlanes"
+    },
+    {
+      "key": {
+        "owner": "https://productframework.org/product/product-cli#ws-systems",
+        "predicate": "https://productframework.org/ns#surfaces",
+        "description": [
+          [
+            "https://productframework.org/ns#projection",
+            "<https://productframework.org/product/product-cli#rm-view-graph>"
+          ],
+          [
+            "https://productframework.org/ns#typedAs",
+            "<https://productframework.org/product/product-cli#aio-systems-map>"
+          ]
+        ]
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Interaction",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN47QRBZPAKQQK2A1W",
+      "label": "Systems Map"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#app-shop"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#SystemRoot",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN4B8H5C318W1GTT03",
+      "label": "Shop App"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#app-view"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#SystemRoot",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN4CP4QJ6SZT5EM9F2",
+      "label": "Live What-Graph View"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cmd-add-bounded-context"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Command",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN4EKSZSYWV5JABBZA",
+      "label": "Add Bounded Context",
+      "wireName": {
+        "name": "add-bounded-context"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cmd-add-command"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Command",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN4FXKXXY75K3S55Z5",
+      "label": "Add Command",
+      "wireName": {
+        "name": "add-command"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cmd-add-entity"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Command",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN4K42JGE8RGGZNQ2Y",
+      "label": "Add Entity",
+      "wireName": {
+        "name": "add-entity"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cmd-add-event"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Command",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN4K6CRTPGTREEN7DF",
+      "label": "Add Event",
+      "wireName": {
+        "name": "add-event"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cmd-advance-phase"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Command",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN4KD43GB5T8Z8VAJF",
+      "label": "Advance Phase",
+      "wireName": {
+        "name": "advance-phase"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cmd-agent-init"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Command",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN4W0H1C10YF2VRZ30",
+      "label": "Initialize Agent Context",
+      "wireName": {
+        "name": "initialize-agent-context"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cmd-checkout"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Command",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN4Y503KVMZ7VWZAK9",
+      "label": "Checkout",
+      "wireName": {
+        "name": "checkout"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cmd-finalize-session"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Command",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN4Y8DTPK1DJ720H2K",
+      "label": "Finalize Session",
+      "wireName": {
+        "name": "finalize-session"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cmd-init-repo"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Command",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN50G2MGHG6M88VX1N",
+      "label": "Initialize Repository",
+      "wireName": {
+        "name": "initialize-repository"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cmd-open-live-view"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Command",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN50MC49FT22A0AE0J",
+      "label": "Open Live View",
+      "wireName": {
+        "name": "open-live-view"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cmd-refetch-graph"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Command",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN54VA6J7EB6GKTD85",
+      "label": "Refetch Graph",
+      "wireName": {
+        "name": "refetch-graph"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cmd-render-view"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Command",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN55RYX95HJW5074F6",
+      "label": "Render View",
+      "wireName": {
+        "name": "render-view"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cmd-resume-session"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Command",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN5KXACMKSMCB1QKHY",
+      "label": "Resume Session",
+      "wireName": {
+        "name": "resume-session"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cmd-start-session"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Command",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN60XN5AF8DFSD7B4E",
+      "label": "Start Session",
+      "wireName": {
+        "name": "start-session"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cmd-validate-what"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Command",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN6ENYT7XWY6TS4TT7",
+      "label": "Validate What",
+      "wireName": {
+        "name": "validate-what"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cou-desktop"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#ContextOfUse",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN6FSGAN5FY8YQ2B7Y",
+      "label": "Desktop Web"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#cou-mobile"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#ContextOfUse",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN6JNEWJH1F1EFQW7J",
+      "label": "Mobile Web"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ctx-composition"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#BoundedContext",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN6PFZ8EZF04GNDPT5",
+      "label": "Composition"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ctx-contracts"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#BoundedContext",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN6RDKG85XM0RZM3HT",
+      "label": "Contracts"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ctx-delivery"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#BoundedContext",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN6XKCVQSN1MNFCPZB",
+      "label": "Delivery"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ctx-model"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#BoundedContext",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN75KE4YJG81SEAZEP",
+      "label": "The Model (What)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ctx-realisation"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#BoundedContext",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN7GVRCSPM98C0TKRX",
+      "label": "Realisation"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ctx-shop"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#BoundedContext",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN7NZB0H9E35C5X713",
+      "label": "Shop UI"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ctx-verification"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#BoundedContext",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN7PWWYZ1KVM44FE3J",
+      "label": "Verification"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ctx-view"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#BoundedContext",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN7X5GP23T9K2E7YSY",
+      "label": "Live What-Graph View"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ctx-why"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#BoundedContext",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN7Y82MYPMFJPCNHB5",
+      "label": "The Why"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-appcontract"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN7ZT8JHC36F28G969",
+      "label": "Application Contract"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-archetype"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN806822BPJ28KDRQH",
+      "label": "Archetype"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-boundedcontext"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN84E7KP21Z0YACSTY",
+      "label": "Bounded Context"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-cart"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN88CEZAS9VM5NASZD",
+      "label": "Cart"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-command"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN8AH59X27XYD6GCP1",
+      "label": "Command"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-contextmapping"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN8PS3XVQ2AKGDMJ6B",
+      "label": "Context Mapping"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-decider"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN8VDYC3P92BDWEPXK",
+      "label": "Decider"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-discoveryrecord"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN8X8B7QFCHSDXMMF0",
+      "label": "Discovery Record"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-entity"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN8YGDJPA67YM6NAAV",
+      "label": "Entity"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-event"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN915PXN6HPZWETXVD",
+      "label": "Event"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-feature"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN9256D7DQ0PMGJBDS",
+      "label": "Feature"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-flow"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN94QFSFX41PP6ERGQ",
+      "label": "Flow"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-howcontract"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN98MTSHAKGVNVEM6N",
+      "label": "How Contract"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-infracontract"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN9GKYFCM22T3GSN07",
+      "label": "Infrastructure Contract"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-interfacecontract"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN9H9JM61C4D98R417",
+      "label": "Interface Contract"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-invariant"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN9RTNQEEDJJSTDFWS",
+      "label": "Invariant"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-layoutmodel"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTN9T3Q9V56JA709HRD",
+      "label": "Repository Layout Model"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-modellane"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNA0QV6R9SJBV62EG2",
+      "label": "Model Lane"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-pattern"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNA5Q3BFGDK6FA26TE",
+      "label": "Pattern"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-primitive"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNAASBEB484B9HG26H",
+      "label": "Named-Algorithm Primitive"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-principle"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNADBVVSVDW5VAJDKB",
+      "label": "Principle"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-product"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNAE64F86MC19RB6P9",
+      "label": "Product"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-projector"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNAF0EGZTA94BS4T3D",
+      "label": "Projector"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-rationaletrace"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNAGYZA4JF5N5NFP09",
+      "label": "Rationale Trace"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-readmodel"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNAQJTSC3XEYDMVN5G",
+      "label": "Read Model"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-relation"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNAT48EDBEZD1KEJVT",
+      "label": "Relation"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-release"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNAW3NFXER7BV2GTDD",
+      "label": "Release"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-session"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNAYFW20P7JBT99EPW",
+      "label": "Workshop Session"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-system"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNAYME11G7X6HAJF82",
+      "label": "System"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-tasktype"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNAZJRT8RZE48JAFAB",
+      "label": "Task-Type Definition"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-topdecision"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNAZYRDE318N2E4MGB",
+      "label": "Top Decision"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-trigger"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNB98SDMREW4PPWHZM",
+      "label": "Trigger"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-valueobject"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNB9XB3ZAHPWXP7P5V",
+      "label": "Value Object"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-verdict"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNBBECFZA7GJ522J4Z",
+      "label": "Verdict"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-verification"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNBH1MZ7XCKSF1DJ2D",
+      "label": "Verification"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-verificationkind"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNBNXE9NXSJ16AMV2K",
+      "label": "Verification Kind"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-viewedge"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNBR989MXKJ489S8DJ",
+      "label": "View Edge"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-viewgraph"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNC0KW615VX5WWDS89",
+      "label": "View Graph"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-viewnode"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNC3JTMKDVEGAK9E9J",
+      "label": "View Node"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-wireframestep"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNC8PC0ZD80459652M",
+      "label": "Wireframe Step"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#e-workunit"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Entity",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNCA6256MJN06QH5A7",
+      "label": "Work Unit"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ev-agent-context-initialized"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Event",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNCN9N1EC9KMGJY9XP",
+      "label": "Agent Context Initialized",
+      "wireName": {
+        "name": "agent-context-initialized"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ev-checked-out"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Event",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNCRVMHFPXCZCXWAS9",
+      "label": "Checked Out",
+      "wireName": {
+        "name": "checked-out"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ev-command-added"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Event",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNCW1KGPC4A7SJ8P78",
+      "label": "Command Added",
+      "wireName": {
+        "name": "command-added"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ev-context-added"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Event",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTND1M4VTQBC1GQSWP3",
+      "label": "Bounded Context Added",
+      "wireName": {
+        "name": "bounded-context-added"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ev-entity-added"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Event",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNDAXW45AYCBVAA8G0",
+      "label": "Entity Added",
+      "wireName": {
+        "name": "entity-added"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ev-event-added"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Event",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNDJ32H5C9JSCW2D6K",
+      "label": "Event Added",
+      "wireName": {
+        "name": "event-added"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ev-graph-changed"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Event",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNDNM0QGFXBN08YH1Y",
+      "label": "Graph Changed",
+      "wireName": {
+        "name": "graph-changed"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ev-live-view-opened"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Event",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNDNS071GMK3K2JZN9",
+      "label": "Live View Opened",
+      "wireName": {
+        "name": "live-view-opened"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ev-phase-advanced"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Event",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNE8KH1DQSNQ4A6WJK",
+      "label": "Phase Advanced",
+      "wireName": {
+        "name": "phase-advanced"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ev-repo-initialized"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Event",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNEB5ZSR4F66MVEHZW",
+      "label": "Repository Initialized",
+      "wireName": {
+        "name": "repository-initialized"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ev-session-finalized"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Event",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNECNDCXFZYNHGJZ4N",
+      "label": "Session Finalized",
+      "wireName": {
+        "name": "session-finalized"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ev-session-resumed"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Event",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNEN5D3NK9TBEM9FC5",
+      "label": "Session Resumed",
+      "wireName": {
+        "name": "session-resumed"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ev-session-started"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Event",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNER2J3KGZSVGZCQ3S",
+      "label": "Session Started",
+      "wireName": {
+        "name": "session-started"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ev-view-refreshed"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Event",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNESGBQDG8YXQRJS2K",
+      "label": "View Refreshed",
+      "wireName": {
+        "name": "view-refreshed"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ev-what-finalized"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Event",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNEX7NM21YGFPKY9E9",
+      "label": "What Finalized",
+      "wireName": {
+        "name": "what-finalized"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ev-what-validated"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Event",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNEYPNVV01875WBJZ5",
+      "label": "What Validated",
+      "wireName": {
+        "name": "what-validated"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#flow-capture-what"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Flow",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNEZCVYWEPWNHFWXZR",
+      "label": "Capture the What (this session)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#flow-explore-views"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Flow",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNF2FVQERM3R44WP5M",
+      "label": "Open the live view and explore"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#flow-init"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Flow",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNF3X1S15GFHBHGEVP",
+      "label": "Initialize Repository (init + agent-init)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#flow-live-update"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Flow",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNFCA34Z806T67WKPD",
+      "label": "Live Update"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#flow-model-session"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Flow",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNFEX6XXEYN9N6AXNV",
+      "label": "Model with the event model, view both"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#flow-session-lifecycle"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Flow",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNFKVH62AR44KJX1TZ",
+      "label": "Run a Session (What→How→Build)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#i-decider-rejects"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNFPRTE9YNZEQD9RKC",
+      "wireName": {
+        "name": "decider-has-a-reachable-rejection"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#i-system-class"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNFZSVDTJFPM5435QH",
+      "wireName": {
+        "name": "system-interaction-class-is-recognised"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#i-trigger-source"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNG4NPNAP5KQ64Y60B",
+      "wireName": {
+        "name": "trigger-has-exactly-one-source"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-appcontract-checkable"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNG7XSKH2FQXGGR0W8",
+      "wireName": {
+        "name": "application-contract-is-checkable"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-appcontract-named"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNGD6ZVT2GMN4KN19G",
+      "wireName": {
+        "name": "application-contract-is-named"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-bridge-direction"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNGH4BMHT7J14GFX3T",
+      "wireName": {
+        "name": "bridge-edge-runs-from-event-lane-to-domain-lane"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-command-emits"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNGHE6QAZGCD7DTYGN",
+      "wireName": {
+        "name": "command-emits-an-event"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-command-targets"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNGKA8WSMYE8Q88PSZ",
+      "wireName": {
+        "name": "command-targets-an-aggregate"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-entity-definition"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNGS8BQYKFM5Z4C1PY",
+      "wireName": {
+        "name": "entity-has-a-definition"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-entity-onecontext"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNGTKVC2AY55PDETP4",
+      "wireName": {
+        "name": "entity-is-in-one-bounded-context"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-event-changes"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNGV8KNVC43PFB81M1",
+      "wireName": {
+        "name": "event-changes-an-entity"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-event-context"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNH43W09BN1MS5YP44",
+      "wireName": {
+        "name": "event-is-in-a-bounded-context"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-feature-subgraph"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNH4TXKCWEKSJR23BV",
+      "wireName": {
+        "name": "feature-is-a-subgraph-of-the-what"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-howcontract-required"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNH8ZPX6CPVCZMNHG8",
+      "wireName": {
+        "name": "how-contract-names-its-archetype-and-application-contract"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-infra-conforms"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNHDHPFE11EV5HB3Y1",
+      "wireName": {
+        "name": "infrastructure-contract-conforms-to-the-application-contract"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-infra-frozen"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNHF6D7RFX2T33C19T",
+      "wireName": {
+        "name": "infrastructure-contract-is-frozen-once-chosen"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-interface-derived"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNHGNKF8VEEJTH0N7E",
+      "wireName": {
+        "name": "interface-contract-is-derived-from-the-model"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-invariant-checkable"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNHTT71631K584KKBR",
+      "wireName": {
+        "name": "invariant-is-checkable"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-lane-from-kind"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNHWDJPYPTFXATACNZ",
+      "wireName": {
+        "name": "view-node-lane-follows-its-kind"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-mapping-rationale"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNJ61WWH4W6DAKRZQQ",
+      "wireName": {
+        "name": "context-mapping-states-its-correspondence"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-mapping-twoconcepts"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNJ748TXA51H5MBPZ5",
+      "wireName": {
+        "name": "context-mapping-connects-two-concepts"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-pattern-realizes"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNJFP6N1P8S3SZR9C7",
+      "wireName": {
+        "name": "pattern-realises-a-principle"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-principle-checkable"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNJQZZ86MXVBNZZ7DY",
+      "wireName": {
+        "name": "principle-is-checkable"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-principle-earnplace"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNJXM07DJK29Z5SFAJ",
+      "wireName": {
+        "name": "principle-earns-its-place"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-readmodel-projects"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNJYPG8KMAT8Z1PNNH",
+      "wireName": {
+        "name": "read-model-projects-at-least-one-event"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-relation-cardinality"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNK8STPJBQBC87Q0PA",
+      "wireName": {
+        "name": "relation-declares-cardinality"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-relation-rationale"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNKJG2H6897QDHW23F",
+      "wireName": {
+        "name": "relation-carries-rationale"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-release-closedcut"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNKQAQFAXS5J6H938N",
+      "wireName": {
+        "name": "release-is-a-closed-cut"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-topdecision-rationale"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNKXDT1CF53P0H6W6H",
+      "wireName": {
+        "name": "top-decision-carries-rationale"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-trace-truth"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNKZ64CTWFGYEH86MT",
+      "wireName": {
+        "name": "rationale-trace-is-true"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-verification-enforces"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNM0T01TPK5P9G4X8Y",
+      "wireName": {
+        "name": "verification-names-what-it-enforces"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-verification-kind"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNM47C8MY4VZDEFK5C",
+      "wireName": {
+        "name": "verification-declares-its-kind"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#inv-workunit-frozeninput"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Invariant",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNM5JTBPMP1PWR1W1C",
+      "wireName": {
+        "name": "work-unit-declares-its-frozen-input"
+      }
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#j-author-and-watch"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Journey",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNM91C86TH9PJZ06WK",
+      "label": "Author the What and watch it live"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#j-run-session-live"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Journey",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNM9T10VPZ7269869X",
+      "label": "Run a session with the live view following"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#map-delivery-model"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#ContextMapping",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNMBKYBRYED2B063X7"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#map-realisation-contracts"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#ContextMapping",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNMBQ85NCHHX3NGMFS"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#map-verification-why"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#ContextMapping",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNMBVZ33G3ET3C5D9R"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#product-cli"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#System",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNMPR83YAAA5VB6YA1",
+      "label": "Product CLI"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#product-view"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#System",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNMV5AA913B8MRX3VJ",
+      "label": "Product View"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#qd-a11y"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#ArchitecturalConstraint",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNMW00FC91B8JGNYE6",
+      "label": "Live view accessibility"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#qd-atomic-write"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#ArchitecturalConstraint",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNMWJVVKBXF7Q8R249",
+      "label": "Atomic graph writes"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#qd-validate-latency"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#RuntimeBound",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNMX15ZMJ2AT21ERED",
+      "label": "Validate latency"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#qd-view-latency"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#RuntimeBound",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNN2495DH1DC91ZACW",
+      "label": "Live view refresh latency"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#r-decider-entity"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNN3B9W0ET7E6BYD1H",
+      "label": "decides for"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#r-projector-rm"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNN483BVXVG1MSASV8",
+      "label": "projects for"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#r-system-flow"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNN9GBQ0ZWV3Z6Z3VG",
+      "label": "owns"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#r-trigger-command"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNND27Z3TA3PB74EA3",
+      "label": "issues"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-command-emits-event"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNNESGS021T6SPBNWW",
+      "label": "emits"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-command-incontext"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNNGBZDQ5B1Q61BXPY",
+      "label": "in context"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-command-targets-entity"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNNHKDETSJS6FSCCXQ",
+      "label": "targets"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-context-realisedby-archetype"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNNK0ZQ0B604MV1ZBD",
+      "label": "realised by"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-discovery-informs-topdecision"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNNPZCZY904T3T0AFP",
+      "label": "informs"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-entity-composedof-valueobject"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNNSFWQ3PH9MR5QR03",
+      "label": "described by"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-entity-incontext"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNNZ873R9ESCVV0TSJ",
+      "label": "in context"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-event-changes-entity"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNNZKAXQGJ3488DBAQ",
+      "label": "changes"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-event-incontext"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNP0XDJ1AXDG98R5KJ",
+      "label": "in context"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-feature-contains-flow"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNP44V8JESWN55SSE3",
+      "label": "contains"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-howcontract-belongsto-archetype"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNP6DYRFWBERP3PJ1T",
+      "label": "is How of"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-howcontract-bundles-topdecision"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNP8PK2RZ4CH9HFNF7",
+      "label": "bundles"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-howcontract-carries-appcontract"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNP9QHN953ZQEW2GTB",
+      "label": "carries"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-howcontract-lists-interface"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNPA0XBSGJX2JQ0HMB",
+      "label": "lists"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-howcontract-references-layout"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNPA248G1HM86A98CV",
+      "label": "references"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-infra-conformsto-app"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNPF7873CHS685XWCB",
+      "label": "conforms to"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-interface-derivedfrom-entity"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNPVD85DDY8KAQMZF4",
+      "label": "derived from"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-invariant-constrains-entity"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNPW55N5G0XSZ0KB3B",
+      "label": "constrains"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-layout-derivedfrom-topdecision"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNPYWF05144HHN9TTY",
+      "label": "derived from"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-mapping-maps-entity"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNQ4D6CFFM9ZES3N0G",
+      "label": "maps to"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-node-in-lane"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNQBGKAWZS6FR5YEPM",
+      "label": "node in lane"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-pattern-realizes-principle"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNQCG08PGB76ANBAJB",
+      "label": "realizes"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-product-contains-context"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNQCJ4YYYK4QGJ9A5F",
+      "label": "shares domain model"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-product-realises-archetype"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNQH2N79J9G3AEG9P0",
+      "label": "realises"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-rationaletrace-derivedfrom-topdecision"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNQJQK9M5R5PDR8G92",
+      "label": "derived from"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-readmodel-projects-entity"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNQNJTWPF6Z1S7ACAN",
+      "label": "projects (entity)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-readmodel-projects-event"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNQQSAJVR8GJB6DFMN",
+      "label": "projects (event)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-relation-connects-entity"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNQV17TYYY5TX3725K",
+      "label": "connects"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-release-contains-feature"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNQW1XMMHC8TY050FZ",
+      "label": "contains"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-session-drafts-product"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNR1HY4SCP48VXZ1SE",
+      "label": "authors"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-topdecision-licenses-principle"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNR1XH880FGNPDSSN8",
+      "label": "licenses"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-valueobject-incontext"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNR47NXTZZ1QYJEZPQ",
+      "label": "in context"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-verification-declares-kind"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNR6KD6QT9TXFPZ6T0",
+      "label": "verification kind"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-verification-enforces-appcontract"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNRAD45JX63NH4AF4C",
+      "label": "enforces (contract)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-verification-enforces-layout"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNRD7G33BKK0T3KQY6",
+      "label": "enforces (layout)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-verification-enforces-principle"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNRDB5CNY18HMY5X4S",
+      "label": "enforces (principle)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-verification-yields-verdict"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNRKZ3D4Q1JPGB23SE",
+      "label": "yields"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-wireframe-displays-readmodel"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNRN3M86FV3FNPXRF8",
+      "label": "displays"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-wireframe-triggers-command"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNRQGMTTRDK995BZJJ",
+      "label": "triggers"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-workunit-applies-pattern"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNRS80XVBBVB1ZTWJW",
+      "label": "applies (pattern)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-workunit-applies-principle"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNRTADXZTHYXJMVAJF",
+      "label": "applies (principle)"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-workunit-derivedfrom-feature"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNRTRCBDK46XCV14N5",
+      "label": "derived from"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rel-workunit-typedby-tasktype"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Relation",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNRTX2T592SP9VN78T",
+      "label": "typed by"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rm-cart"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#View",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNRXHZWTJ9B0N8GPP5",
+      "label": "Cart Summary"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rm-init-summary"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#View",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNS5XQXAA2XYPBQYKK",
+      "label": "Init Summary"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rm-open-questions"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#View",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNSMVD8TXTNZYFVA8F",
+      "label": "Open Questions"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rm-session-status"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#View",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNSR0G7M1N46390HRS",
+      "label": "Session Status"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#rm-view-graph"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#View",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNSRRZM0X3CNPCJ474",
+      "label": "View Graph Projection"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#sys-shop"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#System",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNST1D7RKT7CEHW3H8",
+      "label": "Bookstore Demo"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#t-add-command"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Trigger",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNST5B6DT505PBS77N",
+      "label": "User adds a command"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#t-add-context"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Trigger",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNSVM47TVMSM3FMF9S",
+      "label": "User adds a bounded context"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#t-add-entity"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Trigger",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNSZT7GB58PMY51RY4",
+      "label": "User adds an entity"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#t-add-event"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Trigger",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNT34Y6NPMD74RHGBX",
+      "label": "User adds an event"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#t-advance-phase"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Trigger",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNT3PDRE9S47WSVX52",
+      "label": "Facilitator advances to the next phase"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#t-agent-init"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Trigger",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNT5689Q5S8EY3B6ET",
+      "label": "User generates agent context"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#t-checkout"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Trigger",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNT5EXZ6NYWVHB0YG9",
+      "label": "Shopper checks out"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#t-finalize"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Trigger",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNT62ZC70CV38HFX9K",
+      "label": "User finalizes the session"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#t-init"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Trigger",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNT7FT7CD4K7C85QH3",
+      "label": "User initializes the repo"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#t-open-view"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Trigger",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNT8AY9GK6GFHBWS9N",
+      "label": "After a session becomes active → open the live web view"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#t-refetch"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Trigger",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNT8H748NQ2RFDY8AF",
+      "label": "Graph changed → refetch"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#t-render"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Trigger",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNTCAJ0C603TY83X0R",
+      "label": "After refetch → re-render"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#t-resume-session"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Trigger",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNTDCQK2BJM2PBGZ3S",
+      "label": "User resumes a session after exit"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#t-start-session"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Trigger",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNTJVYY59AG0B3481K",
+      "label": "User starts a session"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#t-validate-what"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#Trigger",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNTKGY23B04DWEZG8A",
+      "label": "User validates the What"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#vo-modelkind"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#ValueObject",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNTMY2N71S3PF7Y8TS",
+      "label": "Model Kind"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#vo-session-phase"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#ValueObject",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNTQ3EMVDGY9G8BS70",
+      "label": "Session Phase"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ws-checkout"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#UIStep",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNTRCG3C8B3HGF6MTH",
+      "label": "Checkout Screen"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ws-domain-er"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#UIStep",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNTSWYRXABF66MZZBQ",
+      "label": "Domain ER View"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ws-facilitate"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#UIStep",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNTWWF208CXDD3MA99",
+      "label": "Facilitator captures artifacts; reviews open questions"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ws-finalize"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#UIStep",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNV4AJ48FEHGTVBH7Z",
+      "label": "Run finalize to export conformant Turtle + provenance"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ws-flows"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#UIStep",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNV6SQAS1WYX1T4EYY",
+      "label": "Flows View"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ws-run-init"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#UIStep",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNVA86QRGEP0RNNESB",
+      "label": "Run `product init`"
+    },
+    {
+      "key": {
+        "iri": "https://productframework.org/product/product-cli#ws-systems"
+      },
+      "kind": "https://decision-driven-design.dk/ns/sdlc#UIStep",
+      "iri": "https://decision-driven-design.dk/products/product-cli/what/01M9J2WYTNVGFDSTG5N46P57J2",
+      "label": "Systems View"
+    }
+  ],
+  "authored": [
+    {
+      "subject": {
+        "authored": "domain-bookstore"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Bookstore"
+      },
+      "reason": "the input has no domain; BoundedContextShape needs one (ruling Q-A on #169)"
+    },
+    {
+      "subject": {
+        "authored": "domain-bookstore"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#purpose",
+      "object": {
+        "literal": "The demo bookstore's checkout, seeded for demos and workshops."
+      },
+      "reason": "DomainPurposeShape: a domain states its purpose (ruling Q-A on #169)"
+    },
+    {
+      "subject": {
+        "authored": "domain-bookstore"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#within",
+      "object": {
+        "iri": "https://decision-driven-design.dk/products/product-cli"
+      },
+      "reason": "a domain is within the product (WithinTopologyShape; ruling Q-A on #169)"
+    },
+    {
+      "subject": {
+        "authored": "domain-product-modelling"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Product modelling"
+      },
+      "reason": "the input has no domain; BoundedContextShape needs one (ruling Q-A on #169)"
+    },
+    {
+      "subject": {
+        "authored": "domain-product-modelling"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#purpose",
+      "object": {
+        "literal": "The Product Framework's own model of a product, as product-cli authored and checked it: the What, its composition into sessions, the How contracts and reasoning, realisation, verification, delivery and the live view."
+      },
+      "reason": "DomainPurposeShape: a domain states its purpose (ruling Q-A on #169)"
+    },
+    {
+      "subject": {
+        "authored": "domain-product-modelling"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#within",
+      "object": {
+        "iri": "https://decision-driven-design.dk/products/product-cli"
+      },
+      "reason": "a domain is within the product (WithinTopologyShape; ruling Q-A on #169)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#cou-desktop"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#within",
+      "object": {
+        "element": {
+          "iri": "https://productframework.org/product/product-cli#product-view"
+        }
+      },
+      "reason": "the context its dropped reification rules bind Product View's AIOs in (plan on #169, authored row 3)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#cou-mobile"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#within",
+      "object": {
+        "element": {
+          "iri": "https://productframework.org/product/product-cli#sys-shop"
+        }
+      },
+      "reason": "the context its dropped reification rules bind Bookstore Demo's AIOs in (plan on #169, authored row 3)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#ctx-composition"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#within",
+      "object": {
+        "element": {
+          "authored": "domain-product-modelling"
+        }
+      },
+      "reason": "the tool's own contexts form one domain (ruling Q-A on #169)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#ctx-contracts"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#within",
+      "object": {
+        "element": {
+          "authored": "domain-product-modelling"
+        }
+      },
+      "reason": "the tool's own contexts form one domain (ruling Q-A on #169)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#ctx-delivery"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#within",
+      "object": {
+        "element": {
+          "authored": "domain-product-modelling"
+        }
+      },
+      "reason": "the tool's own contexts form one domain (ruling Q-A on #169)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#ctx-model"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#within",
+      "object": {
+        "element": {
+          "authored": "domain-product-modelling"
+        }
+      },
+      "reason": "the tool's own contexts form one domain (ruling Q-A on #169)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#ctx-realisation"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#within",
+      "object": {
+        "element": {
+          "authored": "domain-product-modelling"
+        }
+      },
+      "reason": "the tool's own contexts form one domain (ruling Q-A on #169)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#ctx-shop"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#within",
+      "object": {
+        "element": {
+          "authored": "domain-bookstore"
+        }
+      },
+      "reason": "the demo shop is its own domain (ruling Q-A on #169)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#ctx-verification"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#within",
+      "object": {
+        "element": {
+          "authored": "domain-product-modelling"
+        }
+      },
+      "reason": "the tool's own contexts form one domain (ruling Q-A on #169)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#ctx-view"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#within",
+      "object": {
+        "element": {
+          "authored": "domain-product-modelling"
+        }
+      },
+      "reason": "the tool's own contexts form one domain (ruling Q-A on #169)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#ctx-why"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#within",
+      "object": {
+        "element": {
+          "authored": "domain-product-modelling"
+        }
+      },
+      "reason": "the tool's own contexts form one domain (ruling Q-A on #169)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#flow-capture-what"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#entryPage",
+      "object": {
+        "element": {
+          "iri": "https://productframework.org/product/product-cli#ws-facilitate"
+        }
+      },
+      "reason": "FlowShape: a flow declares an entry page; the input does not determine it (plan on #169, authored row 5)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#flow-live-update"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#entryPage",
+      "object": {
+        "element": {
+          "iri": "https://productframework.org/product/product-cli#ws-systems"
+        }
+      },
+      "reason": "FlowShape: a flow declares an entry page; the input does not determine it (plan on #169, authored row 5)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#flow-session-lifecycle"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#entryPage",
+      "object": {
+        "element": {
+          "iri": "https://productframework.org/product/product-cli#ws-facilitate"
+        }
+      },
+      "reason": "FlowShape: a flow declares an entry page; the input does not determine it (plan on #169, authored row 5)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#i-decider-rejects"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Decider has a reachable rejection"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#i-system-class"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "System interaction class is recognised"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#i-trigger-source"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Trigger has exactly one source"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-appcontract-checkable"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Application contract is checkable"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-appcontract-named"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Application contract is named"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-bridge-direction"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Bridge edge runs from event lane to domain lane"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-command-emits"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Command emits an event"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-command-targets"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Command targets an aggregate"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-entity-definition"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Entity has a definition"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-entity-onecontext"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Entity is in one bounded context"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-event-changes"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Event changes an entity"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-event-context"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Event is in a bounded context"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-feature-subgraph"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Feature is a subgraph of the What"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-howcontract-required"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "How contract names its archetype and application contract"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-infra-conforms"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Infrastructure contract conforms to the application contract"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-infra-frozen"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Infrastructure contract is frozen once chosen"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-interface-derived"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Interface contract is derived from the model"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-invariant-checkable"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Invariant is checkable"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-lane-from-kind"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "View node lane follows its kind"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-mapping-rationale"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Context mapping states its correspondence"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-mapping-twoconcepts"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Context mapping connects two concepts"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-pattern-realizes"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Pattern realises a principle"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-principle-checkable"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Principle is checkable"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-principle-earnplace"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Principle earns its place"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-readmodel-projects"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Read model projects at least one event"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-relation-cardinality"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Relation declares cardinality"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-relation-rationale"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Relation carries rationale"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-release-closedcut"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Release is a closed cut"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-topdecision-rationale"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Top decision carries rationale"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-trace-truth"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Rationale trace is true"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-verification-enforces"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Verification names what it enforces"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-verification-kind"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Verification declares its kind"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#inv-workunit-frozeninput"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Work unit declares its frozen input"
+      },
+      "reason": "the input has no label; taken from its statement (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#map-delivery-model"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Delivery shares the Model's kernel"
+      },
+      "reason": "the input has no label; taken from its rationale (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#map-realisation-contracts"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Realisation conforms to Contracts"
+      },
+      "reason": "the input has no label; taken from its rationale (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#map-verification-why"
+      },
+      "predicate": "http://www.w3.org/2000/01/rdf-schema#label",
+      "object": {
+        "literal": "Verification is the customer of The Why"
+      },
+      "reason": "the input has no label; taken from its rationale (plan on #169, authored row 4)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#product-cli"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#referencesDomain",
+      "object": {
+        "element": {
+          "authored": "domain-product-modelling"
+        }
+      },
+      "reason": "SystemShape: a system references the whole domains it surfaces (ruling Q-A on #169)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#product-view"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#referencesDomain",
+      "object": {
+        "element": {
+          "authored": "domain-product-modelling"
+        }
+      },
+      "reason": "SystemShape: a system references the whole domains it surfaces (ruling Q-A on #169)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#qd-a11y"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#statement",
+      "object": {
+        "literal": "The live view meets WCAG 2.2 AA for contrast, keyboard operation, visible focus and status messages."
+      },
+      "reason": "QualityDemandShape: stated checkably; from its pf:bound (plan on #169, authored row 7)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#qd-atomic-write"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#statement",
+      "object": {
+        "literal": "No reader ever observes a partially written .product graph."
+      },
+      "reason": "QualityDemandShape: stated checkably; from its pf:bound (plan on #169, authored row 7)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#qd-validate-latency"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#statement",
+      "object": {
+        "literal": "domain validate --strict completes in under 2 s on the reference graph."
+      },
+      "reason": "QualityDemandShape: stated checkably; from its pf:bound (plan on #169, authored row 7)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#qd-view-latency"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#statement",
+      "object": {
+        "literal": "The view re-renders within 1 s of a .product change landing."
+      },
+      "reason": "QualityDemandShape: stated checkably; from its pf:bound (plan on #169, authored row 7)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#rm-cart"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#projects",
+      "object": {
+        "element": {
+          "iri": "https://productframework.org/product/product-cli#ev-checked-out"
+        }
+      },
+      "reason": "an event that changes an entity pf:projects named (plan on #169, authored row 6)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#rm-init-summary"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#projects",
+      "object": {
+        "element": {
+          "iri": "https://productframework.org/product/product-cli#ev-agent-context-initialized"
+        }
+      },
+      "reason": "an event that changes an entity pf:projects named (plan on #169, authored row 6)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#rm-init-summary"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#projects",
+      "object": {
+        "element": {
+          "iri": "https://productframework.org/product/product-cli#ev-repo-initialized"
+        }
+      },
+      "reason": "an event that changes an entity pf:projects named (plan on #169, authored row 6)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#rm-init-summary"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#projects",
+      "object": {
+        "element": {
+          "iri": "https://productframework.org/product/product-cli#ev-what-finalized"
+        }
+      },
+      "reason": "an event that changes an entity pf:projects named (plan on #169, authored row 6)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#rm-open-questions"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#projects",
+      "object": {
+        "element": {
+          "iri": "https://productframework.org/product/product-cli#ev-context-added"
+        }
+      },
+      "reason": "an event that changes an entity pf:projects named (plan on #169, authored row 6)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#rm-open-questions"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#projects",
+      "object": {
+        "element": {
+          "iri": "https://productframework.org/product/product-cli#ev-entity-added"
+        }
+      },
+      "reason": "an event that changes an entity pf:projects named (plan on #169, authored row 6)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#rm-session-status"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#projects",
+      "object": {
+        "element": {
+          "iri": "https://productframework.org/product/product-cli#ev-phase-advanced"
+        }
+      },
+      "reason": "an event that changes an entity pf:projects named (plan on #169, authored row 6)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#rm-session-status"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#projects",
+      "object": {
+        "element": {
+          "iri": "https://productframework.org/product/product-cli#ev-session-finalized"
+        }
+      },
+      "reason": "an event that changes an entity pf:projects named (plan on #169, authored row 6)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#rm-session-status"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#projects",
+      "object": {
+        "element": {
+          "iri": "https://productframework.org/product/product-cli#ev-session-resumed"
+        }
+      },
+      "reason": "an event that changes an entity pf:projects named (plan on #169, authored row 6)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#rm-session-status"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#projects",
+      "object": {
+        "element": {
+          "iri": "https://productframework.org/product/product-cli#ev-session-started"
+        }
+      },
+      "reason": "an event that changes an entity pf:projects named (plan on #169, authored row 6)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#rm-view-graph"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#projects",
+      "object": {
+        "element": {
+          "iri": "https://productframework.org/product/product-cli#ev-graph-changed"
+        }
+      },
+      "reason": "an event that changes an entity pf:projects named (plan on #169, authored row 6)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#rm-view-graph"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#projects",
+      "object": {
+        "element": {
+          "iri": "https://productframework.org/product/product-cli#ev-live-view-opened"
+        }
+      },
+      "reason": "an event that changes an entity pf:projects named (plan on #169, authored row 6)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#rm-view-graph"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#projects",
+      "object": {
+        "element": {
+          "iri": "https://productframework.org/product/product-cli#ev-view-refreshed"
+        }
+      },
+      "reason": "an event that changes an entity pf:projects named (plan on #169, authored row 6)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#sys-shop"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#referencesDomain",
+      "object": {
+        "element": {
+          "authored": "domain-bookstore"
+        }
+      },
+      "reason": "SystemShape: a system references the whole domains it surfaces (ruling Q-A on #169)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#t-open-view"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#within",
+      "object": {
+        "element": {
+          "iri": "https://productframework.org/product/product-cli#product-view"
+        }
+      },
+      "reason": "its command appears in flows of two systems; it is a Product View automation (plan on #169, authored row 2)"
+    },
+    {
+      "subject": {
+        "iri": "https://productframework.org/product/product-cli#t-render"
+      },
+      "predicate": "https://decision-driven-design.dk/ns/sdlc#within",
+      "object": {
+        "element": {
+          "iri": "https://productframework.org/product/product-cli#product-view"
+        }
+      },
+      "reason": "its command appears in flows of two systems; it is a Product View automation (plan on #169, authored row 2)"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+format: 1
+version: v0.8.0-preview.8
+title: the lift ADR and the lift map of the self-hosted What
+date: 2026-12-11
+basis:
+  - issue: 169
+  - definition: mindovermachine-dev/decision-driven-design@4439825aac7a4a90e07556bcdbf8601faf5bd865
+  - definition-ruling: D1.4
+  - definition-ruling: D1.21
+  - decision: DDD-dec-125 R-5
+  - lift-input: mindovermachine-dev/product-cli rust-final (70395dfe317cb9a00665433813766ca763f3c58a), .product/products/product-cli/product-cli.ttl, RDFC-1.0 sha256:ad855b900abd76bdc8a26d91ce995e267856dad8c47d15e1ee509f41c5d07e06, 1412 triples
+  - lift-map: lift/map-1.json, format product-cli/lift-map/1
+  - sdlc-edition: https://decision-driven-design.dk/ns/sdlc/1, sha256:a2006d9da588586bbf7ac19b3eec4861ff5a1aec0006a61784e9e0d842672f29 (ADR-0015)
+  - adr: "0016"
+summary: |
+  ### The lift ADR and the lift map (#169)
+
+  Step 1b of the order of work. The Rust tool's self-hosted What, in `pf:`,
+  now has a frozen map into `sdlc:` edition 1. The lift tool that applies it,
+  and the two fixtures, are step 3 (#181). Nothing in the product changes:
+  `product --version` reports this version, and the host is otherwise
+  unchanged.
+
+  #### Added
+
+  - **ADR-0016**, proposed. It states the frozen input, the old sections'
+    places in `what.md`, the term and element rules, ten derivation rules,
+    the authored rows, the wire-name rule of `DDD-dec-125` R-5, the map's
+    shape and the two fixtures. It supersedes ADR-0009 D1, D2 and D4 in part.
+  - **`lift/input/product-cli.ttl`**, the tag's blob, byte for byte, pinned
+    by its RDFC-1.0 graph hash, with `SOURCE.md`.
+  - **`lift/map-1.json`**: 65 terms and 23 drops, 18 vocabulary rows, 26
+    dropped subjects, 247 elements with their ULIDs (212 minted from IRI
+    subjects, 32 from blank nodes, 1 derived, 2 authored), 64 wire names and
+    78 authored rows. Applied to the input in a scratch check, it leaves no
+    violation under edition 1, and 12 warnings.
+  - **`ProductCli.Lift.Tests`**, which reads the input through its graph
+    hash and checks the map's coverage, identities, wire names and
+    adoption. `AdoptionTests` fails until review adopts every wire name,
+    vocabulary row and authored row.
+  - **`AGENTS.md`** names `lift/`.
