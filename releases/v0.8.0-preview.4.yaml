@@ -39,3 +39,4 @@ summary: |
     bytes, and build each failing case against changed copies, never the
     real files.
   - **`AGENTS.md`** names the pin and the two build errors.
+accepted-by: mailto:emil@okkels-klein.dk

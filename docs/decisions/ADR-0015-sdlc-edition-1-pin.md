@@ -1,6 +1,6 @@
 # ADR-0015: Pin sdlc: edition 1
 
-**Status:** Proposed
+**Status:** Accepted (2026-12-11)
 **Date:** 2026-12-10
 **Definition:** chapter 4, "Shapes" ("How the edition is carried"; "The validation regime and the severities"); chapter 5, W1, W3, W4 and W5; chapter 7, step 1; D1.1, D1.19, D1.20
 **Refs:** #174
