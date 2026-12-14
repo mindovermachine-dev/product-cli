@@ -1,5 +1,7 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/ProductCli.Vocabulary.TermIndex/ProductCli.Vocabulary.TermIndex.csproj" />
+    <Project Path="src/ProductCli.Vocabulary.Generator/ProductCli.Vocabulary.Generator.csproj" />
     <Project Path="src/ProductCli.Vocabulary/ProductCli.Vocabulary.csproj" />
     <Project Path="src/ProductCli.Canonical/ProductCli.Canonical.csproj" />
     <Project Path="src/ProductCli.Shapes/ProductCli.Shapes.csproj" />

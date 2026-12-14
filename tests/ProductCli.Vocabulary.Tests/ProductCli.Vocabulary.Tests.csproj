@@ -11,6 +11,9 @@
 
   <ItemGroup>
     <PackageReference Include="xunit.v3" />
+    <!-- A second reader of the edition and of the fixtures, independent of the term index (ADR-0018 D4). -->
+    <PackageReference Include="Varve.Turtle" />
+    <PackageReference Include="CsCheck" />
   </ItemGroup>
 
   <ItemGroup>

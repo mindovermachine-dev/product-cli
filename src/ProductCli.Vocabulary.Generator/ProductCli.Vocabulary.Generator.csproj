@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The node-kind generator (ADR-0005, ADR-0018). An analyzer-time dependency
+    of ProductCli.Vocabulary only (ADR-0002 D2): it reads the hand-written kind
+    records and the term table, and emits the writer, the parser, the kind
+    registry and the shape binding. A Roslyn component targets netstandard2.0,
+    which the compiler loads; it is build time only and never shipped.
+  -->
+  <PropertyGroup>
+    <ArchLayer>0</ArchLayer>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <IsRoslynComponent>true</IsRoslynComponent>
+    <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+    <ProductCliBuildTime>true</ProductCliBuildTime>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

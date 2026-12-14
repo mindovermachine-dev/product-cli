@@ -59,7 +59,7 @@ no layer (`.globalconfig`).
 
 | Layer | Project | Holds |
 |---|---|---|
-| 0 | `ProductCli.Vocabulary` | the generated node records, the `sdlc:` terms, the edition (edition 1, embedded and hash-checked, ADR-0015) |
+| 0 | `ProductCli.Vocabulary` | one record per node kind, with its generated writer, reader, registry and shape binding (ADR-0018); the edition (edition 1, embedded and hash-checked, ADR-0015) |
 | 1 | `ProductCli.Canonical` | the RDFC graph, the exporters, the `dpp/1` record; references `Varve.Rdf` |
 | 2 | `ProductCli.Shapes` | the shape-engine contract, over Varve |
 | 3 | `ProductCli.Draft` | the draft-store contract, over Varve; DPP commits |
@@ -73,9 +73,26 @@ analyzers' diagnostics as errors (ADR-0003 D2), and has a public API baseline,
 `PublicAPI.Shipped.txt` and `PublicAPI.Unshipped.txt`, beside its project
 file (ADR-0002 D3). A new public member is a line in that diff.
 
-`ProductCli.Vocabulary.Generator`, `ProductCli.Workbench` and
-`ProductCli.Workbench.Contracts` do not exist yet: each arrives with the slice
-that needs it.
+Two build-time projects sit at layer 0 beside `ProductCli.Vocabulary`, the one
+project that uses them, and never reach the binary (ADR-0018 D5): the term
+index, `ProductCli.Vocabulary.TermIndex`, which reads the embedded edition with
+`Varve.Turtle` into a term table under `obj/`, and the generator,
+`ProductCli.Vocabulary.Generator` (`netstandard2.0`), which reads the records and
+that table. Both are marked `ProductCliBuildTime`, which exempts them from
+`IsAotCompatible`, `IsTrimmable` and the AOT, trim and single-file analyzers,
+and from nothing else.
+
+- **A node kind is one record** in `src/ProductCli.Vocabulary/Kinds/`, marked
+  `[NodeKind]`, with a `[Term]` on each property. Nothing else lists the kinds.
+- **The generator fails the build** when the term table is missing
+  (`PCLI0100`), a record names a class that is not a kind (`PCLI0101`), a
+  property names a term the edition does not declare (`PCLI0102`) or has a type
+  its term does not take (`PCLI0103`), a kind of the edition has no record
+  (`PCLI0104`), or two records claim one class or name (`PCLI0105`).
+  `KindGeneratorTests` builds each failing case on every run.
+
+`ProductCli.Workbench` and `ProductCli.Workbench.Contracts` do not exist yet:
+each arrives with the slice that needs it.
 
 ## Packages
 
@@ -96,7 +113,11 @@ ADR-0013 D4). Versions are central: no project file carries one.
   recorded in the commit that adds or changes them.
 - Every `DecisionDriven.Analyzers` rule is on, as an error. The first public
   interface needs a decision set in that package's format, so that
-  `[Contract]` can cite it (ADR-0013, Consequences).
+  `[Contract]` can cite it (ADR-0013, Consequences). Decision sets live in
+  `docs/decision-sets/` (`DdLedgerDirectory`), not `docs/decisions/`. A
+  citation of a decision with no `accepted-by` is CS0618, which fails the
+  build until the maintainer accepts it; a session never writes `accepted-by`.
+- **A `Scope=` may list several path prefixes**, separated by `;`.
 
 **The Rust workspace is frozen at the tag `rust-final`** (commit `70395df`).
 Nothing at the tag changes. Anything the rewrite reads from the Rust tool — the

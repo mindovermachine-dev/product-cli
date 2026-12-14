@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The node-kind probe (ADR-0005 D3, ADR-0018 D4). It compiles the real
+    sources of ProductCli.Vocabulary, its records included, with the real
+    generator and the term table the Vocabulary build wrote, checked as product
+    code at src/ProductCli.KindsProbe/. With no ProbePlant the generator
+    reports nothing; each plant breaks one rule, and KindGeneratorTests reads
+    the error the build reports for it. An executable, so that it needs no
+    public API baseline of its own: the tests read the generator's codes, not
+    whether the whole build is green.
+  -->
+  <PropertyGroup>
+    <ArchLayer>0</ArchLayer>
+    <OutputType>Exe</OutputType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RootNamespace>ProductCli.Vocabulary</RootNamespace>
+    <_ProbeVocabulary>$(MSBuildThisFileDirectory)../../../src/ProductCli.Vocabulary/</_ProbeVocabulary>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Probe.cs" />
+    <Compile Include="$(_ProbeVocabulary)**/*.cs" Exclude="$(_ProbeVocabulary)bin/**;$(_ProbeVocabulary)obj/**" />
+    <AdditionalFiles Include="$(_ProbeVocabulary)obj/$(Configuration)/sdlc-terms.txt" />
+    <PackageReference Include="Varve.Rdf" />
+    <ProjectReference Include="../../../src/ProductCli.Vocabulary.Generator/ProductCli.Vocabulary.Generator.csproj"
+                      OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <!-- PCLI0101: a record naming a class that is no node kind (sdlc:State is a class, not below sdlc:WhatElement). -->
+  <ItemGroup Condition="'$(ProbePlant)' == 'not-a-kind'">
+    <Compile Include="Plants/NotAKind.cs" />
+  </ItemGroup>
+
+  <!-- PCLI0102: a property mapped to a term the edition does not have. -->
+  <ItemGroup Condition="'$(ProbePlant)' == 'unknown-term'">
+    <Compile Include="Plants/UnknownTerm.cs" />
+  </ItemGroup>
+
+  <!-- PCLI0103: a property whose type disagrees with its term. -->
+  <ItemGroup Condition="'$(ProbePlant)' == 'wrong-type'">
+    <Compile Include="Plants/WrongType.cs" />
+  </ItemGroup>
+
+  <!-- PCLI0104: a kind of the edition with no record (Flow's record left out). -->
+  <ItemGroup Condition="'$(ProbePlant)' == 'missing-kind'">
+    <Compile Remove="$(_ProbeVocabulary)Kinds/Flow.cs" />
+  </ItemGroup>
+
+  <!-- PCLI0105: a second record claiming a kind. -->
+  <ItemGroup Condition="'$(ProbePlant)' == 'duplicate'">
+    <Compile Include="Plants/Duplicate.cs" />
+  </ItemGroup>
+
+</Project>

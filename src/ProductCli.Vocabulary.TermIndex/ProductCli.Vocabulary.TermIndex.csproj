@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Build time only (ADR-0018 D3). Run by ProductCli.Vocabulary's build, before
+    it compiles, over the two edition files (ADR-0015). It reads them with
+    Varve.Turtle and writes the term table the node-kind generator reads, so
+    the generator reads no Turtle and nothing generic about RDF is written here
+    (ADR-0002 D5). Never referenced and never shipped. Layer 0, beside the one
+    project that runs it.
+  -->
+  <PropertyGroup>
+    <ArchLayer>0</ArchLayer>
+    <OutputType>Exe</OutputType>
+    <ProductCliBuildTime>true</ProductCliBuildTime>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Varve.Turtle" />
+  </ItemGroup>
+
+</Project>

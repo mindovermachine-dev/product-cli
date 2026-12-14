@@ -48,6 +48,19 @@ public sealed class BuildPolicyTests
             "error PCLI0003: ProductCli.PolicyProbe (src/ProductCli.PolicyProbe/) references 'CsCheck', whose register entry is scoped to tests/");
     }
 
+    /// <summary>
+    /// A package scoped to a list of prefixes (ADR-0018 D3) is refused from a
+    /// path in none of them: Varve.Turtle, scoped to tests/ and the term
+    /// index, from product code elsewhere.
+    /// </summary>
+    [Fact]
+    public void APackageOutsideEveryPrefixOfItsScopeFails()
+    {
+        AssertFails(
+            Probe.BuildPolicy("out-of-scope-list"),
+            "error PCLI0003: ProductCli.PolicyProbe (src/ProductCli.PolicyProbe/) references 'Varve.Turtle', whose register entry is scoped to tests/;src/ProductCli.Vocabulary.TermIndex/");
+    }
+
     /// <summary>Reflection-based System.Text.Json in a library fails the build with the trim and AOT analyzers' errors.</summary>
     [Fact]
     public void ReflectionBasedJsonInALibraryFails()

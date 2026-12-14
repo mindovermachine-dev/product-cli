@@ -1,6 +1,673 @@
 #nullable enable
+ProductCli.Vocabulary.KindRegistry
+ProductCli.Vocabulary.Kinds.ArchitecturalConstraint
+ProductCli.Vocabulary.Kinds.ArchitecturalConstraint.ArchitecturalConstraint() -> void
+ProductCli.Vocabulary.Kinds.ArchitecturalConstraint.Equals(ProductCli.Vocabulary.Kinds.ArchitecturalConstraint? other) -> bool
+ProductCli.Vocabulary.Kinds.ArchitecturalConstraint.Statement.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.ArchitecturalConstraint.Statement.init -> void
+ProductCli.Vocabulary.Kinds.Binding
+ProductCli.Vocabulary.Kinds.Binding.<Clone>$() -> ProductCli.Vocabulary.Kinds.Binding!
+ProductCli.Vocabulary.Kinds.Binding.Binding() -> void
+ProductCli.Vocabulary.Kinds.Binding.Equals(ProductCli.Vocabulary.Kinds.Binding? other) -> bool
+ProductCli.Vocabulary.Kinds.Binding.Field.get -> ProductCli.Vocabulary.Kinds.ElementIri?
+ProductCli.Vocabulary.Kinds.Binding.Field.init -> void
+ProductCli.Vocabulary.Kinds.Binding.Value.get -> ProductCli.Vocabulary.Kinds.Literal?
+ProductCli.Vocabulary.Kinds.Binding.Value.init -> void
+ProductCli.Vocabulary.Kinds.BoundedContext
+ProductCli.Vocabulary.Kinds.BoundedContext.BoundedContext() -> void
+ProductCli.Vocabulary.Kinds.BoundedContext.Definition.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.BoundedContext.Definition.init -> void
+ProductCli.Vocabulary.Kinds.BoundedContext.Equals(ProductCli.Vocabulary.Kinds.BoundedContext? other) -> bool
+ProductCli.Vocabulary.Kinds.BoundedContext.UbiquitousTerm.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.Text>
+ProductCli.Vocabulary.Kinds.BoundedContext.UbiquitousTerm.init -> void
+ProductCli.Vocabulary.Kinds.Command
+ProductCli.Vocabulary.Kinds.Command.Command() -> void
+ProductCli.Vocabulary.Kinds.Command.Emits.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.Command.Emits.init -> void
+ProductCli.Vocabulary.Kinds.Command.Equals(ProductCli.Vocabulary.Kinds.Command? other) -> bool
+ProductCli.Vocabulary.Kinds.Command.FieldOrder.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>?
+ProductCli.Vocabulary.Kinds.Command.FieldOrder.init -> void
+ProductCli.Vocabulary.Kinds.Command.Targets.get -> ProductCli.Vocabulary.Kinds.ElementIri?
+ProductCli.Vocabulary.Kinds.Command.Targets.init -> void
+ProductCli.Vocabulary.Kinds.Command.WireName.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.Command.WireName.init -> void
+ProductCli.Vocabulary.Kinds.CommandInvocation
+ProductCli.Vocabulary.Kinds.CommandInvocation.<Clone>$() -> ProductCli.Vocabulary.Kinds.CommandInvocation!
+ProductCli.Vocabulary.Kinds.CommandInvocation.AsSubject.get -> ProductCli.Vocabulary.Kinds.ElementIri?
+ProductCli.Vocabulary.Kinds.CommandInvocation.AsSubject.init -> void
+ProductCli.Vocabulary.Kinds.CommandInvocation.Command.get -> ProductCli.Vocabulary.Kinds.ElementIri?
+ProductCli.Vocabulary.Kinds.CommandInvocation.Command.init -> void
+ProductCli.Vocabulary.Kinds.CommandInvocation.CommandInvocation() -> void
+ProductCli.Vocabulary.Kinds.CommandInvocation.Equals(ProductCli.Vocabulary.Kinds.CommandInvocation? other) -> bool
+ProductCli.Vocabulary.Kinds.CommandInvocation.With.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.Binding!>
+ProductCli.Vocabulary.Kinds.CommandInvocation.With.init -> void
+ProductCli.Vocabulary.Kinds.ContentKey
+ProductCli.Vocabulary.Kinds.ContentKey.ContentKey() -> void
+ProductCli.Vocabulary.Kinds.ContentKey.Equals(ProductCli.Vocabulary.Kinds.ContentKey? other) -> bool
+ProductCli.Vocabulary.Kinds.ContentKey.Role.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.ContentKey.Role.init -> void
+ProductCli.Vocabulary.Kinds.ContextMapping
+ProductCli.Vocabulary.Kinds.ContextMapping.ContextMapping() -> void
+ProductCli.Vocabulary.Kinds.ContextMapping.Equals(ProductCli.Vocabulary.Kinds.ContextMapping? other) -> bool
+ProductCli.Vocabulary.Kinds.ContextMapping.MapsFrom.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.ContextMapping.MapsFrom.init -> void
+ProductCli.Vocabulary.Kinds.ContextMapping.MapsTo.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.ContextMapping.MapsTo.init -> void
+ProductCli.Vocabulary.Kinds.ContextMapping.Rationale.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.ContextMapping.Rationale.init -> void
+ProductCli.Vocabulary.Kinds.ContextOfUse
+ProductCli.Vocabulary.Kinds.ContextOfUse.ContextOfUse() -> void
+ProductCli.Vocabulary.Kinds.ContextOfUse.Dimension.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.ContextOfUse.Dimension.init -> void
+ProductCli.Vocabulary.Kinds.ContextOfUse.Equals(ProductCli.Vocabulary.Kinds.ContextOfUse? other) -> bool
+ProductCli.Vocabulary.Kinds.Decider
+ProductCli.Vocabulary.Kinds.Decider.Decider() -> void
+ProductCli.Vocabulary.Kinds.Decider.DecidesFor.get -> ProductCli.Vocabulary.Kinds.ElementIri?
+ProductCli.Vocabulary.Kinds.Decider.DecidesFor.init -> void
+ProductCli.Vocabulary.Kinds.Decider.Equals(ProductCli.Vocabulary.Kinds.Decider? other) -> bool
+ProductCli.Vocabulary.Kinds.Decider.Handles.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.Decider.Handles.init -> void
+ProductCli.Vocabulary.Kinds.Decider.Logic.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.Decider.Logic.init -> void
+ProductCli.Vocabulary.Kinds.Decider.LogicMediaType.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.Decider.LogicMediaType.init -> void
+ProductCli.Vocabulary.Kinds.Decider.Reads.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.Decider.Reads.init -> void
+ProductCli.Vocabulary.Kinds.Decider.Rejects.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.Decider.Rejects.init -> void
+ProductCli.Vocabulary.Kinds.DeclaredTarget
+ProductCli.Vocabulary.Kinds.DeclaredTarget.DeclaredTarget() -> void
+ProductCli.Vocabulary.Kinds.DeclaredTarget.Edition.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.DeclaredTarget.Edition.init -> void
+ProductCli.Vocabulary.Kinds.DeclaredTarget.Equals(ProductCli.Vocabulary.Kinds.DeclaredTarget? other) -> bool
+ProductCli.Vocabulary.Kinds.DeclaredTarget.Locale.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.Text>
+ProductCli.Vocabulary.Kinds.DeclaredTarget.Locale.init -> void
+ProductCli.Vocabulary.Kinds.DeclaredTarget.TargetKind.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.DeclaredTarget.TargetKind.init -> void
+ProductCli.Vocabulary.Kinds.Domain
+ProductCli.Vocabulary.Kinds.Domain.Domain() -> void
+ProductCli.Vocabulary.Kinds.Domain.Equals(ProductCli.Vocabulary.Kinds.Domain? other) -> bool
+ProductCli.Vocabulary.Kinds.Domain.Purpose.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.Domain.Purpose.init -> void
+ProductCli.Vocabulary.Kinds.DomainEvent
+ProductCli.Vocabulary.Kinds.DomainEvent.Changes.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.DomainEvent.Changes.init -> void
+ProductCli.Vocabulary.Kinds.DomainEvent.DomainEvent() -> void
+ProductCli.Vocabulary.Kinds.DomainEvent.Equals(ProductCli.Vocabulary.Kinds.DomainEvent? other) -> bool
+ProductCli.Vocabulary.Kinds.DomainEvent.FieldOrder.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>?
+ProductCli.Vocabulary.Kinds.DomainEvent.FieldOrder.init -> void
+ProductCli.Vocabulary.Kinds.DomainEvent.WireName.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.DomainEvent.WireName.init -> void
+ProductCli.Vocabulary.Kinds.ElementIri
+ProductCli.Vocabulary.Kinds.ElementIri.Deconstruct(out string! Value) -> void
+ProductCli.Vocabulary.Kinds.ElementIri.ElementIri() -> void
+ProductCli.Vocabulary.Kinds.ElementIri.ElementIri(string! Value) -> void
+ProductCli.Vocabulary.Kinds.ElementIri.Equals(ProductCli.Vocabulary.Kinds.ElementIri other) -> bool
+ProductCli.Vocabulary.Kinds.ElementIri.Value.get -> string!
+ProductCli.Vocabulary.Kinds.Entity
+ProductCli.Vocabulary.Kinds.Entity.Definition.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.Entity.Definition.init -> void
+ProductCli.Vocabulary.Kinds.Entity.Entity() -> void
+ProductCli.Vocabulary.Kinds.Entity.Equals(ProductCli.Vocabulary.Kinds.Entity? other) -> bool
+ProductCli.Vocabulary.Kinds.Entity.IsAggregateRoot.get -> ProductCli.Vocabulary.Kinds.Flag?
+ProductCli.Vocabulary.Kinds.Entity.IsAggregateRoot.init -> void
+ProductCli.Vocabulary.Kinds.EventReference
+ProductCli.Vocabulary.Kinds.EventReference.<Clone>$() -> ProductCli.Vocabulary.Kinds.EventReference!
+ProductCli.Vocabulary.Kinds.EventReference.Equals(ProductCli.Vocabulary.Kinds.EventReference? other) -> bool
+ProductCli.Vocabulary.Kinds.EventReference.Event.get -> ProductCli.Vocabulary.Kinds.ElementIri?
+ProductCli.Vocabulary.Kinds.EventReference.Event.init -> void
+ProductCli.Vocabulary.Kinds.EventReference.EventReference() -> void
+ProductCli.Vocabulary.Kinds.EventReference.With.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.Binding!>
+ProductCli.Vocabulary.Kinds.EventReference.With.init -> void
+ProductCli.Vocabulary.Kinds.Field
+ProductCli.Vocabulary.Kinds.Field.Equals(ProductCli.Vocabulary.Kinds.Field? other) -> bool
+ProductCli.Vocabulary.Kinds.Field.Field() -> void
+ProductCli.Vocabulary.Kinds.Field.FieldType.get -> ProductCli.Vocabulary.Kinds.VocabularyIri?
+ProductCli.Vocabulary.Kinds.Field.FieldType.init -> void
+ProductCli.Vocabulary.Kinds.Field.SetValued.get -> ProductCli.Vocabulary.Kinds.Flag?
+ProductCli.Vocabulary.Kinds.Field.SetValued.init -> void
+ProductCli.Vocabulary.Kinds.Field.ValuesFrom.get -> ProductCli.Vocabulary.Kinds.ElementIri?
+ProductCli.Vocabulary.Kinds.Field.ValuesFrom.init -> void
+ProductCli.Vocabulary.Kinds.Field.WireName.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.Field.WireName.init -> void
+ProductCli.Vocabulary.Kinds.Flag
+ProductCli.Vocabulary.Kinds.Flag.Deconstruct(out bool Value) -> void
+ProductCli.Vocabulary.Kinds.Flag.Equals(ProductCli.Vocabulary.Kinds.Flag other) -> bool
+ProductCli.Vocabulary.Kinds.Flag.Flag() -> void
+ProductCli.Vocabulary.Kinds.Flag.Flag(bool Value) -> void
+ProductCli.Vocabulary.Kinds.Flag.Value.get -> bool
+ProductCli.Vocabulary.Kinds.Flag.Value.init -> void
+ProductCli.Vocabulary.Kinds.Flow
+ProductCli.Vocabulary.Kinds.Flow.EntryPage.get -> ProductCli.Vocabulary.Kinds.ElementIri?
+ProductCli.Vocabulary.Kinds.Flow.EntryPage.init -> void
+ProductCli.Vocabulary.Kinds.Flow.Equals(ProductCli.Vocabulary.Kinds.Flow? other) -> bool
+ProductCli.Vocabulary.Kinds.Flow.Flow() -> void
+ProductCli.Vocabulary.Kinds.Interaction
+ProductCli.Vocabulary.Kinds.Interaction.Command.get -> ProductCli.Vocabulary.Kinds.ElementIri?
+ProductCli.Vocabulary.Kinds.Interaction.Command.init -> void
+ProductCli.Vocabulary.Kinds.Interaction.Equals(ProductCli.Vocabulary.Kinds.Interaction? other) -> bool
+ProductCli.Vocabulary.Kinds.Interaction.Field.get -> ProductCli.Vocabulary.Kinds.ElementIri?
+ProductCli.Vocabulary.Kinds.Interaction.Field.init -> void
+ProductCli.Vocabulary.Kinds.Interaction.Interaction() -> void
+ProductCli.Vocabulary.Kinds.Interaction.MustSatisfy.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.VocabularyIri>
+ProductCli.Vocabulary.Kinds.Interaction.MustSatisfy.init -> void
+ProductCli.Vocabulary.Kinds.Interaction.Projection.get -> ProductCli.Vocabulary.Kinds.ElementIri?
+ProductCli.Vocabulary.Kinds.Interaction.Projection.init -> void
+ProductCli.Vocabulary.Kinds.Interaction.References.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.Interaction.References.init -> void
+ProductCli.Vocabulary.Kinds.Interaction.TypedAs.get -> ProductCli.Vocabulary.Kinds.VocabularyIri?
+ProductCli.Vocabulary.Kinds.Interaction.TypedAs.init -> void
+ProductCli.Vocabulary.Kinds.Invariant
+ProductCli.Vocabulary.Kinds.Invariant.Equals(ProductCli.Vocabulary.Kinds.Invariant? other) -> bool
+ProductCli.Vocabulary.Kinds.Invariant.Invariant() -> void
+ProductCli.Vocabulary.Kinds.Invariant.Statement.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.Invariant.Statement.init -> void
+ProductCli.Vocabulary.Kinds.Invariant.WireName.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.Invariant.WireName.init -> void
+ProductCli.Vocabulary.Kinds.Journey
+ProductCli.Vocabulary.Kinds.Journey.ComposesFlow.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.Journey.ComposesFlow.init -> void
+ProductCli.Vocabulary.Kinds.Journey.CrossesVia.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.Journey.CrossesVia.init -> void
+ProductCli.Vocabulary.Kinds.Journey.Equals(ProductCli.Vocabulary.Kinds.Journey? other) -> bool
+ProductCli.Vocabulary.Kinds.Journey.Journey() -> void
+ProductCli.Vocabulary.Kinds.Literal
+ProductCli.Vocabulary.Kinds.Literal.Datatype.get -> ProductCli.Vocabulary.Kinds.VocabularyIri
+ProductCli.Vocabulary.Kinds.Literal.Datatype.init -> void
+ProductCli.Vocabulary.Kinds.Literal.Deconstruct(out ProductCli.Vocabulary.Kinds.Text Lexical, out ProductCli.Vocabulary.Kinds.VocabularyIri Datatype) -> void
+ProductCli.Vocabulary.Kinds.Literal.Equals(ProductCli.Vocabulary.Kinds.Literal other) -> bool
+ProductCli.Vocabulary.Kinds.Literal.Lexical.get -> ProductCli.Vocabulary.Kinds.Text
+ProductCli.Vocabulary.Kinds.Literal.Lexical.init -> void
+ProductCli.Vocabulary.Kinds.Literal.Literal() -> void
+ProductCli.Vocabulary.Kinds.Literal.Literal(ProductCli.Vocabulary.Kinds.Text Lexical, ProductCli.Vocabulary.Kinds.VocabularyIri Datatype) -> void
+ProductCli.Vocabulary.Kinds.NamedAlgorithm
+ProductCli.Vocabulary.Kinds.NamedAlgorithm.Equals(ProductCli.Vocabulary.Kinds.NamedAlgorithm? other) -> bool
+ProductCli.Vocabulary.Kinds.NamedAlgorithm.NamedAlgorithm() -> void
+ProductCli.Vocabulary.Kinds.NamedAlgorithm.PinnedByOracle.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.NamedAlgorithm.PinnedByOracle.init -> void
+ProductCli.Vocabulary.Kinds.NamedAlgorithm.SpecifiedByReference.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.NamedAlgorithm.SpecifiedByReference.init -> void
+ProductCli.Vocabulary.Kinds.Product
+ProductCli.Vocabulary.Kinds.Product.Equals(ProductCli.Vocabulary.Kinds.Product? other) -> bool
+ProductCli.Vocabulary.Kinds.Product.Product() -> void
+ProductCli.Vocabulary.Kinds.Product.Purpose.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.Product.Purpose.init -> void
+ProductCli.Vocabulary.Kinds.Projector
+ProductCli.Vocabulary.Kinds.Projector.Equals(ProductCli.Vocabulary.Kinds.Projector? other) -> bool
+ProductCli.Vocabulary.Kinds.Projector.Folds.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.Projector.Folds.init -> void
+ProductCli.Vocabulary.Kinds.Projector.KeyedBy.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.Projector.KeyedBy.init -> void
+ProductCli.Vocabulary.Kinds.Projector.Logic.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.Projector.Logic.init -> void
+ProductCli.Vocabulary.Kinds.Projector.LogicMediaType.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.Projector.LogicMediaType.init -> void
+ProductCli.Vocabulary.Kinds.Projector.Projector() -> void
+ProductCli.Vocabulary.Kinds.Projector.ProjectsFor.get -> ProductCli.Vocabulary.Kinds.ElementIri?
+ProductCli.Vocabulary.Kinds.Projector.ProjectsFor.init -> void
+ProductCli.Vocabulary.Kinds.QualityDemand
+ProductCli.Vocabulary.Kinds.QualityDemand.Equals(ProductCli.Vocabulary.Kinds.QualityDemand? other) -> bool
+ProductCli.Vocabulary.Kinds.QualityDemand.QualityDemand() -> void
+ProductCli.Vocabulary.Kinds.QualityDemand.Statement.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.QualityDemand.Statement.init -> void
+ProductCli.Vocabulary.Kinds.ReferenceData
+ProductCli.Vocabulary.Kinds.ReferenceData.Equals(ProductCli.Vocabulary.Kinds.ReferenceData? other) -> bool
+ProductCli.Vocabulary.Kinds.ReferenceData.ReferenceData() -> void
+ProductCli.Vocabulary.Kinds.ReferenceData.Value.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.Literal>
+ProductCli.Vocabulary.Kinds.ReferenceData.Value.init -> void
+ProductCli.Vocabulary.Kinds.Relation
+ProductCli.Vocabulary.Kinds.Relation.Cardinality.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.Relation.Cardinality.init -> void
+ProductCli.Vocabulary.Kinds.Relation.Equals(ProductCli.Vocabulary.Kinds.Relation? other) -> bool
+ProductCli.Vocabulary.Kinds.Relation.Rationale.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.Relation.Rationale.init -> void
+ProductCli.Vocabulary.Kinds.Relation.Relates.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.Relation.Relates.init -> void
+ProductCli.Vocabulary.Kinds.Relation.Relation() -> void
+ProductCli.Vocabulary.Kinds.RuntimeBound
+ProductCli.Vocabulary.Kinds.RuntimeBound.Bound.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.RuntimeBound.Bound.init -> void
+ProductCli.Vocabulary.Kinds.RuntimeBound.Equals(ProductCli.Vocabulary.Kinds.RuntimeBound? other) -> bool
+ProductCli.Vocabulary.Kinds.RuntimeBound.MeasuredBy.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.RuntimeBound.MeasuredBy.init -> void
+ProductCli.Vocabulary.Kinds.RuntimeBound.RuntimeBound() -> void
+ProductCli.Vocabulary.Kinds.RuntimeBound.Statement.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.RuntimeBound.Statement.init -> void
+ProductCli.Vocabulary.Kinds.Scenario
+ProductCli.Vocabulary.Kinds.Scenario.Equals(ProductCli.Vocabulary.Kinds.Scenario? other) -> bool
+ProductCli.Vocabulary.Kinds.Scenario.Given.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.EventReference!>?
+ProductCli.Vocabulary.Kinds.Scenario.Given.init -> void
+ProductCli.Vocabulary.Kinds.Scenario.Scenario() -> void
+ProductCli.Vocabulary.Kinds.Scenario.ThenEmit.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.EventReference!>?
+ProductCli.Vocabulary.Kinds.Scenario.ThenEmit.init -> void
+ProductCli.Vocabulary.Kinds.Scenario.ThenReject.get -> ProductCli.Vocabulary.Kinds.ElementIri?
+ProductCli.Vocabulary.Kinds.Scenario.ThenReject.init -> void
+ProductCli.Vocabulary.Kinds.Scenario.When.get -> ProductCli.Vocabulary.Kinds.CommandInvocation?
+ProductCli.Vocabulary.Kinds.Scenario.When.init -> void
+ProductCli.Vocabulary.Kinds.ScopeKey
+ProductCli.Vocabulary.Kinds.ScopeKey.<Clone>$() -> ProductCli.Vocabulary.Kinds.ScopeKey!
+ProductCli.Vocabulary.Kinds.ScopeKey.Claim.get -> ProductCli.Vocabulary.Kinds.ElementIri?
+ProductCli.Vocabulary.Kinds.ScopeKey.Claim.init -> void
+ProductCli.Vocabulary.Kinds.ScopeKey.Equals(ProductCli.Vocabulary.Kinds.ScopeKey? other) -> bool
+ProductCli.Vocabulary.Kinds.ScopeKey.Operator.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.ScopeKey.Operator.init -> void
+ProductCli.Vocabulary.Kinds.ScopeKey.ScopeKey() -> void
+ProductCli.Vocabulary.Kinds.ScopeKey.ViewField.get -> ProductCli.Vocabulary.Kinds.ElementIri?
+ProductCli.Vocabulary.Kinds.ScopeKey.ViewField.init -> void
+ProductCli.Vocabulary.Kinds.ScopeRule
+ProductCli.Vocabulary.Kinds.ScopeRule.Equals(ProductCli.Vocabulary.Kinds.ScopeRule? other) -> bool
+ProductCli.Vocabulary.Kinds.ScopeRule.ForSubject.get -> ProductCli.Vocabulary.Kinds.ElementIri?
+ProductCli.Vocabulary.Kinds.ScopeRule.ForSubject.init -> void
+ProductCli.Vocabulary.Kinds.ScopeRule.Key.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ScopeKey!>
+ProductCli.Vocabulary.Kinds.ScopeRule.Key.init -> void
+ProductCli.Vocabulary.Kinds.ScopeRule.ScopeRule() -> void
+ProductCli.Vocabulary.Kinds.StateAnnotation
+ProductCli.Vocabulary.Kinds.StateAnnotation.Equals(ProductCli.Vocabulary.Kinds.StateAnnotation? other) -> bool
+ProductCli.Vocabulary.Kinds.StateAnnotation.ForState.get -> ProductCli.Vocabulary.Kinds.VocabularyIri?
+ProductCli.Vocabulary.Kinds.StateAnnotation.ForState.init -> void
+ProductCli.Vocabulary.Kinds.StateAnnotation.Meaning.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.StateAnnotation.Meaning.init -> void
+ProductCli.Vocabulary.Kinds.StateAnnotation.StateAnnotation() -> void
+ProductCli.Vocabulary.Kinds.StateAnnotation.WaivedBecause.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.StateAnnotation.WaivedBecause.init -> void
+ProductCli.Vocabulary.Kinds.SubjectKind
+ProductCli.Vocabulary.Kinds.SubjectKind.Definition.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.SubjectKind.Definition.init -> void
+ProductCli.Vocabulary.Kinds.SubjectKind.Equals(ProductCli.Vocabulary.Kinds.SubjectKind? other) -> bool
+ProductCli.Vocabulary.Kinds.SubjectKind.Nature.get -> ProductCli.Vocabulary.Kinds.VocabularyIri?
+ProductCli.Vocabulary.Kinds.SubjectKind.Nature.init -> void
+ProductCli.Vocabulary.Kinds.SubjectKind.SubjectKind() -> void
+ProductCli.Vocabulary.Kinds.SubjectKind.WireName.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.SubjectKind.WireName.init -> void
+ProductCli.Vocabulary.Kinds.System
+ProductCli.Vocabulary.Kinds.System.Equals(ProductCli.Vocabulary.Kinds.System? other) -> bool
+ProductCli.Vocabulary.Kinds.System.Purpose.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.System.Purpose.init -> void
+ProductCli.Vocabulary.Kinds.System.ReferencesDomain.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.System.ReferencesDomain.init -> void
+ProductCli.Vocabulary.Kinds.System.System() -> void
+ProductCli.Vocabulary.Kinds.System.SystemKind.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.System.SystemKind.init -> void
+ProductCli.Vocabulary.Kinds.System.TargetsClass.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.VocabularyIri>
+ProductCli.Vocabulary.Kinds.System.TargetsClass.init -> void
+ProductCli.Vocabulary.Kinds.System.TargetsContext.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.System.TargetsContext.init -> void
+ProductCli.Vocabulary.Kinds.SystemRoot
+ProductCli.Vocabulary.Kinds.SystemRoot.Equals(ProductCli.Vocabulary.Kinds.SystemRoot? other) -> bool
+ProductCli.Vocabulary.Kinds.SystemRoot.NavigatesFromRoot.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.SystemRoot.NavigatesFromRoot.init -> void
+ProductCli.Vocabulary.Kinds.SystemRoot.SystemRoot() -> void
+ProductCli.Vocabulary.Kinds.Text
+ProductCli.Vocabulary.Kinds.Text.Deconstruct(out string! Value) -> void
+ProductCli.Vocabulary.Kinds.Text.Equals(ProductCli.Vocabulary.Kinds.Text other) -> bool
+ProductCli.Vocabulary.Kinds.Text.Text() -> void
+ProductCli.Vocabulary.Kinds.Text.Text(string! Value) -> void
+ProductCli.Vocabulary.Kinds.Text.Value.get -> string!
+ProductCli.Vocabulary.Kinds.Trigger
+ProductCli.Vocabulary.Kinds.Trigger.Equals(ProductCli.Vocabulary.Kinds.Trigger? other) -> bool
+ProductCli.Vocabulary.Kinds.Trigger.Issues.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.Trigger.Issues.init -> void
+ProductCli.Vocabulary.Kinds.Trigger.Source.get -> ProductCli.Vocabulary.Kinds.VocabularyIri?
+ProductCli.Vocabulary.Kinds.Trigger.Source.init -> void
+ProductCli.Vocabulary.Kinds.Trigger.Subject.get -> ProductCli.Vocabulary.Kinds.ElementIri?
+ProductCli.Vocabulary.Kinds.Trigger.Subject.init -> void
+ProductCli.Vocabulary.Kinds.Trigger.TranslatesFrom.get -> ProductCli.Vocabulary.Kinds.ElementIri?
+ProductCli.Vocabulary.Kinds.Trigger.TranslatesFrom.init -> void
+ProductCli.Vocabulary.Kinds.Trigger.Trigger() -> void
+ProductCli.Vocabulary.Kinds.Trigger.Watches.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.Trigger.Watches.init -> void
+ProductCli.Vocabulary.Kinds.UIStep
+ProductCli.Vocabulary.Kinds.UIStep.Emphasis.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.UIStep.Emphasis.init -> void
+ProductCli.Vocabulary.Kinds.UIStep.Equals(ProductCli.Vocabulary.Kinds.UIStep? other) -> bool
+ProductCli.Vocabulary.Kinds.UIStep.InFlow.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.UIStep.InFlow.init -> void
+ProductCli.Vocabulary.Kinds.UIStep.Intent.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.UIStep.Intent.init -> void
+ProductCli.Vocabulary.Kinds.UIStep.MustSatisfy.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.VocabularyIri>
+ProductCli.Vocabulary.Kinds.UIStep.MustSatisfy.init -> void
+ProductCli.Vocabulary.Kinds.UIStep.OfferedTo.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.UIStep.OfferedTo.init -> void
+ProductCli.Vocabulary.Kinds.UIStep.References.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.UIStep.References.init -> void
+ProductCli.Vocabulary.Kinds.UIStep.TransitionsTo.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.UIStep.TransitionsTo.init -> void
+ProductCli.Vocabulary.Kinds.UIStep.UIStep() -> void
+ProductCli.Vocabulary.Kinds.ValueObject
+ProductCli.Vocabulary.Kinds.ValueObject.Definition.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.ValueObject.Definition.init -> void
+ProductCli.Vocabulary.Kinds.ValueObject.Equals(ProductCli.Vocabulary.Kinds.ValueObject? other) -> bool
+ProductCli.Vocabulary.Kinds.ValueObject.ValueObject() -> void
+ProductCli.Vocabulary.Kinds.View
+ProductCli.Vocabulary.Kinds.View.Equals(ProductCli.Vocabulary.Kinds.View? other) -> bool
+ProductCli.Vocabulary.Kinds.View.HasState.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.VocabularyIri>
+ProductCli.Vocabulary.Kinds.View.HasState.init -> void
+ProductCli.Vocabulary.Kinds.View.Projects.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.View.Projects.init -> void
+ProductCli.Vocabulary.Kinds.View.Public.get -> ProductCli.Vocabulary.Kinds.Flag?
+ProductCli.Vocabulary.Kinds.View.Public.init -> void
+ProductCli.Vocabulary.Kinds.View.View() -> void
+ProductCli.Vocabulary.Kinds.VocabularyIri
+ProductCli.Vocabulary.Kinds.VocabularyIri.Deconstruct(out string! Value) -> void
+ProductCli.Vocabulary.Kinds.VocabularyIri.Equals(ProductCli.Vocabulary.Kinds.VocabularyIri other) -> bool
+ProductCli.Vocabulary.Kinds.VocabularyIri.Value.get -> string!
+ProductCli.Vocabulary.Kinds.VocabularyIri.VocabularyIri() -> void
+ProductCli.Vocabulary.Kinds.VocabularyIri.VocabularyIri(string! Value) -> void
+ProductCli.Vocabulary.Kinds.WhatElement
+ProductCli.Vocabulary.Kinds.WhatElement.Iri.get -> ProductCli.Vocabulary.Kinds.ElementIri
+ProductCli.Vocabulary.Kinds.WhatElement.Iri.init -> void
+ProductCli.Vocabulary.Kinds.WhatElement.Label.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.Kinds.WhatElement.Label.init -> void
+ProductCli.Vocabulary.Kinds.WhatElement.Refounds.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.WhatElement.Refounds.init -> void
+ProductCli.Vocabulary.Kinds.WhatElement.Succeeds.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.ElementIri>
+ProductCli.Vocabulary.Kinds.WhatElement.Succeeds.init -> void
+ProductCli.Vocabulary.Kinds.WhatElement.WhatElement() -> void
+ProductCli.Vocabulary.Kinds.WhatElement.WhatElement(ProductCli.Vocabulary.Kinds.WhatElement! original) -> void
+ProductCli.Vocabulary.Kinds.WhatElement.Within.get -> ProductCli.Vocabulary.Kinds.ElementIri?
+ProductCli.Vocabulary.Kinds.WhatElement.Within.init -> void
+ProductCli.Vocabulary.NodeKind
+ProductCli.Vocabulary.NodeKind.ClassIri.get -> ProductCli.Vocabulary.Kinds.VocabularyIri
+ProductCli.Vocabulary.NodeKind.CliName.get -> ProductCli.Vocabulary.Kinds.Text?
+ProductCli.Vocabulary.NodeKind.Record.get -> System.Type!
+ProductCli.Vocabulary.NodeKind.Shapes.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.VocabularyIri>
+ProductCli.Vocabulary.NodeReadException
+ProductCli.Vocabulary.NodeReadException.NodeReadException() -> void
+ProductCli.Vocabulary.NodeReadException.NodeReadException(string! message) -> void
+ProductCli.Vocabulary.NodeReadException.NodeReadException(string! message, System.Exception! innerException) -> void
 ProductCli.Vocabulary.SdlcEdition
+ProductCli.Vocabulary.WhatGraph
+abstract ProductCli.Vocabulary.Kinds.WhatElement.<Clone>$() -> ProductCli.Vocabulary.Kinds.WhatElement!
+override ProductCli.Vocabulary.Kinds.ArchitecturalConstraint.<Clone>$() -> ProductCli.Vocabulary.Kinds.ArchitecturalConstraint!
+override ProductCli.Vocabulary.Kinds.ArchitecturalConstraint.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.ArchitecturalConstraint.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.ArchitecturalConstraint.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.Binding.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.Binding.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.Binding.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.BoundedContext.<Clone>$() -> ProductCli.Vocabulary.Kinds.BoundedContext!
+override ProductCli.Vocabulary.Kinds.BoundedContext.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.BoundedContext.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.BoundedContext.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.Command.<Clone>$() -> ProductCli.Vocabulary.Kinds.Command!
+override ProductCli.Vocabulary.Kinds.Command.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.Command.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.Command.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.CommandInvocation.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.CommandInvocation.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.CommandInvocation.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.ContentKey.<Clone>$() -> ProductCli.Vocabulary.Kinds.ContentKey!
+override ProductCli.Vocabulary.Kinds.ContentKey.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.ContentKey.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.ContentKey.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.ContextMapping.<Clone>$() -> ProductCli.Vocabulary.Kinds.ContextMapping!
+override ProductCli.Vocabulary.Kinds.ContextMapping.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.ContextMapping.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.ContextMapping.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.ContextOfUse.<Clone>$() -> ProductCli.Vocabulary.Kinds.ContextOfUse!
+override ProductCli.Vocabulary.Kinds.ContextOfUse.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.ContextOfUse.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.ContextOfUse.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.Decider.<Clone>$() -> ProductCli.Vocabulary.Kinds.Decider!
+override ProductCli.Vocabulary.Kinds.Decider.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.Decider.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.Decider.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.DeclaredTarget.<Clone>$() -> ProductCli.Vocabulary.Kinds.DeclaredTarget!
+override ProductCli.Vocabulary.Kinds.DeclaredTarget.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.DeclaredTarget.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.DeclaredTarget.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.Domain.<Clone>$() -> ProductCli.Vocabulary.Kinds.Domain!
+override ProductCli.Vocabulary.Kinds.Domain.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.Domain.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.Domain.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.DomainEvent.<Clone>$() -> ProductCli.Vocabulary.Kinds.DomainEvent!
+override ProductCli.Vocabulary.Kinds.DomainEvent.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.DomainEvent.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.DomainEvent.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.ElementIri.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.ElementIri.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.Entity.<Clone>$() -> ProductCli.Vocabulary.Kinds.Entity!
+override ProductCli.Vocabulary.Kinds.Entity.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.Entity.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.Entity.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.EventReference.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.EventReference.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.EventReference.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.Field.<Clone>$() -> ProductCli.Vocabulary.Kinds.Field!
+override ProductCli.Vocabulary.Kinds.Field.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.Field.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.Field.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.Flag.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.Flow.<Clone>$() -> ProductCli.Vocabulary.Kinds.Flow!
+override ProductCli.Vocabulary.Kinds.Flow.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.Flow.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.Flow.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.Interaction.<Clone>$() -> ProductCli.Vocabulary.Kinds.Interaction!
+override ProductCli.Vocabulary.Kinds.Interaction.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.Interaction.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.Interaction.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.Invariant.<Clone>$() -> ProductCli.Vocabulary.Kinds.Invariant!
+override ProductCli.Vocabulary.Kinds.Invariant.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.Invariant.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.Invariant.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.Journey.<Clone>$() -> ProductCli.Vocabulary.Kinds.Journey!
+override ProductCli.Vocabulary.Kinds.Journey.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.Journey.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.Journey.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.Literal.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.NamedAlgorithm.<Clone>$() -> ProductCli.Vocabulary.Kinds.NamedAlgorithm!
+override ProductCli.Vocabulary.Kinds.NamedAlgorithm.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.NamedAlgorithm.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.NamedAlgorithm.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.Product.<Clone>$() -> ProductCli.Vocabulary.Kinds.Product!
+override ProductCli.Vocabulary.Kinds.Product.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.Product.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.Product.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.Projector.<Clone>$() -> ProductCli.Vocabulary.Kinds.Projector!
+override ProductCli.Vocabulary.Kinds.Projector.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.Projector.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.Projector.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.QualityDemand.<Clone>$() -> ProductCli.Vocabulary.Kinds.QualityDemand!
+override ProductCli.Vocabulary.Kinds.QualityDemand.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.QualityDemand.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.QualityDemand.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.ReferenceData.<Clone>$() -> ProductCli.Vocabulary.Kinds.ReferenceData!
+override ProductCli.Vocabulary.Kinds.ReferenceData.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.ReferenceData.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.ReferenceData.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.Relation.<Clone>$() -> ProductCli.Vocabulary.Kinds.Relation!
+override ProductCli.Vocabulary.Kinds.Relation.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.Relation.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.Relation.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.RuntimeBound.<Clone>$() -> ProductCli.Vocabulary.Kinds.RuntimeBound!
+override ProductCli.Vocabulary.Kinds.RuntimeBound.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.RuntimeBound.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.RuntimeBound.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.Scenario.<Clone>$() -> ProductCli.Vocabulary.Kinds.Scenario!
+override ProductCli.Vocabulary.Kinds.Scenario.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.Scenario.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.Scenario.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.ScopeKey.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.ScopeKey.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.ScopeKey.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.ScopeRule.<Clone>$() -> ProductCli.Vocabulary.Kinds.ScopeRule!
+override ProductCli.Vocabulary.Kinds.ScopeRule.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.ScopeRule.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.ScopeRule.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.StateAnnotation.<Clone>$() -> ProductCli.Vocabulary.Kinds.StateAnnotation!
+override ProductCli.Vocabulary.Kinds.StateAnnotation.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.StateAnnotation.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.StateAnnotation.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.SubjectKind.<Clone>$() -> ProductCli.Vocabulary.Kinds.SubjectKind!
+override ProductCli.Vocabulary.Kinds.SubjectKind.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.SubjectKind.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.SubjectKind.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.System.<Clone>$() -> ProductCli.Vocabulary.Kinds.System!
+override ProductCli.Vocabulary.Kinds.System.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.System.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.System.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.SystemRoot.<Clone>$() -> ProductCli.Vocabulary.Kinds.SystemRoot!
+override ProductCli.Vocabulary.Kinds.SystemRoot.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.SystemRoot.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.SystemRoot.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.Text.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.Text.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.Trigger.<Clone>$() -> ProductCli.Vocabulary.Kinds.Trigger!
+override ProductCli.Vocabulary.Kinds.Trigger.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.Trigger.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.Trigger.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.UIStep.<Clone>$() -> ProductCli.Vocabulary.Kinds.UIStep!
+override ProductCli.Vocabulary.Kinds.UIStep.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.UIStep.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.UIStep.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.ValueObject.<Clone>$() -> ProductCli.Vocabulary.Kinds.ValueObject!
+override ProductCli.Vocabulary.Kinds.ValueObject.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.ValueObject.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.ValueObject.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.View.<Clone>$() -> ProductCli.Vocabulary.Kinds.View!
+override ProductCli.Vocabulary.Kinds.View.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.View.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.View.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.VocabularyIri.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.VocabularyIri.ToString() -> string!
+override ProductCli.Vocabulary.Kinds.WhatElement.Equals(object? obj) -> bool
+override ProductCli.Vocabulary.Kinds.WhatElement.GetHashCode() -> int
+override ProductCli.Vocabulary.Kinds.WhatElement.ToString() -> string!
+override sealed ProductCli.Vocabulary.Kinds.ArchitecturalConstraint.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.BoundedContext.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.Command.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.ContentKey.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.ContextMapping.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.ContextOfUse.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.Decider.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.DeclaredTarget.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.Domain.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.DomainEvent.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.Entity.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.Field.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.Flow.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.Interaction.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.Invariant.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.Journey.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.NamedAlgorithm.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.Product.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.Projector.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.QualityDemand.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.ReferenceData.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.Relation.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.RuntimeBound.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.Scenario.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.ScopeRule.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.StateAnnotation.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.SubjectKind.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.System.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.SystemRoot.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.Trigger.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.UIStep.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.ValueObject.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+override sealed ProductCli.Vocabulary.Kinds.View.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+static ProductCli.Vocabulary.KindRegistry.All.get -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.NodeKind!>
+static ProductCli.Vocabulary.KindRegistry.ForClass(ProductCli.Vocabulary.Kinds.VocabularyIri classIri) -> ProductCli.Vocabulary.NodeKind?
+static ProductCli.Vocabulary.KindRegistry.ForCliName(ProductCli.Vocabulary.Kinds.Text name) -> ProductCli.Vocabulary.NodeKind?
+static ProductCli.Vocabulary.Kinds.ArchitecturalConstraint.operator !=(ProductCli.Vocabulary.Kinds.ArchitecturalConstraint? left, ProductCli.Vocabulary.Kinds.ArchitecturalConstraint? right) -> bool
+static ProductCli.Vocabulary.Kinds.ArchitecturalConstraint.operator ==(ProductCli.Vocabulary.Kinds.ArchitecturalConstraint? left, ProductCli.Vocabulary.Kinds.ArchitecturalConstraint? right) -> bool
+static ProductCli.Vocabulary.Kinds.Binding.operator !=(ProductCli.Vocabulary.Kinds.Binding? left, ProductCli.Vocabulary.Kinds.Binding? right) -> bool
+static ProductCli.Vocabulary.Kinds.Binding.operator ==(ProductCli.Vocabulary.Kinds.Binding? left, ProductCli.Vocabulary.Kinds.Binding? right) -> bool
+static ProductCli.Vocabulary.Kinds.BoundedContext.operator !=(ProductCli.Vocabulary.Kinds.BoundedContext? left, ProductCli.Vocabulary.Kinds.BoundedContext? right) -> bool
+static ProductCli.Vocabulary.Kinds.BoundedContext.operator ==(ProductCli.Vocabulary.Kinds.BoundedContext? left, ProductCli.Vocabulary.Kinds.BoundedContext? right) -> bool
+static ProductCli.Vocabulary.Kinds.Command.operator !=(ProductCli.Vocabulary.Kinds.Command? left, ProductCli.Vocabulary.Kinds.Command? right) -> bool
+static ProductCli.Vocabulary.Kinds.Command.operator ==(ProductCli.Vocabulary.Kinds.Command? left, ProductCli.Vocabulary.Kinds.Command? right) -> bool
+static ProductCli.Vocabulary.Kinds.CommandInvocation.operator !=(ProductCli.Vocabulary.Kinds.CommandInvocation? left, ProductCli.Vocabulary.Kinds.CommandInvocation? right) -> bool
+static ProductCli.Vocabulary.Kinds.CommandInvocation.operator ==(ProductCli.Vocabulary.Kinds.CommandInvocation? left, ProductCli.Vocabulary.Kinds.CommandInvocation? right) -> bool
+static ProductCli.Vocabulary.Kinds.ContentKey.operator !=(ProductCli.Vocabulary.Kinds.ContentKey? left, ProductCli.Vocabulary.Kinds.ContentKey? right) -> bool
+static ProductCli.Vocabulary.Kinds.ContentKey.operator ==(ProductCli.Vocabulary.Kinds.ContentKey? left, ProductCli.Vocabulary.Kinds.ContentKey? right) -> bool
+static ProductCli.Vocabulary.Kinds.ContextMapping.operator !=(ProductCli.Vocabulary.Kinds.ContextMapping? left, ProductCli.Vocabulary.Kinds.ContextMapping? right) -> bool
+static ProductCli.Vocabulary.Kinds.ContextMapping.operator ==(ProductCli.Vocabulary.Kinds.ContextMapping? left, ProductCli.Vocabulary.Kinds.ContextMapping? right) -> bool
+static ProductCli.Vocabulary.Kinds.ContextOfUse.operator !=(ProductCli.Vocabulary.Kinds.ContextOfUse? left, ProductCli.Vocabulary.Kinds.ContextOfUse? right) -> bool
+static ProductCli.Vocabulary.Kinds.ContextOfUse.operator ==(ProductCli.Vocabulary.Kinds.ContextOfUse? left, ProductCli.Vocabulary.Kinds.ContextOfUse? right) -> bool
+static ProductCli.Vocabulary.Kinds.Decider.operator !=(ProductCli.Vocabulary.Kinds.Decider? left, ProductCli.Vocabulary.Kinds.Decider? right) -> bool
+static ProductCli.Vocabulary.Kinds.Decider.operator ==(ProductCli.Vocabulary.Kinds.Decider? left, ProductCli.Vocabulary.Kinds.Decider? right) -> bool
+static ProductCli.Vocabulary.Kinds.DeclaredTarget.operator !=(ProductCli.Vocabulary.Kinds.DeclaredTarget? left, ProductCli.Vocabulary.Kinds.DeclaredTarget? right) -> bool
+static ProductCli.Vocabulary.Kinds.DeclaredTarget.operator ==(ProductCli.Vocabulary.Kinds.DeclaredTarget? left, ProductCli.Vocabulary.Kinds.DeclaredTarget? right) -> bool
+static ProductCli.Vocabulary.Kinds.Domain.operator !=(ProductCli.Vocabulary.Kinds.Domain? left, ProductCli.Vocabulary.Kinds.Domain? right) -> bool
+static ProductCli.Vocabulary.Kinds.Domain.operator ==(ProductCli.Vocabulary.Kinds.Domain? left, ProductCli.Vocabulary.Kinds.Domain? right) -> bool
+static ProductCli.Vocabulary.Kinds.DomainEvent.operator !=(ProductCli.Vocabulary.Kinds.DomainEvent? left, ProductCli.Vocabulary.Kinds.DomainEvent? right) -> bool
+static ProductCli.Vocabulary.Kinds.DomainEvent.operator ==(ProductCli.Vocabulary.Kinds.DomainEvent? left, ProductCli.Vocabulary.Kinds.DomainEvent? right) -> bool
+static ProductCli.Vocabulary.Kinds.ElementIri.operator !=(ProductCli.Vocabulary.Kinds.ElementIri left, ProductCli.Vocabulary.Kinds.ElementIri right) -> bool
+static ProductCli.Vocabulary.Kinds.ElementIri.operator ==(ProductCli.Vocabulary.Kinds.ElementIri left, ProductCli.Vocabulary.Kinds.ElementIri right) -> bool
+static ProductCli.Vocabulary.Kinds.Entity.operator !=(ProductCli.Vocabulary.Kinds.Entity? left, ProductCli.Vocabulary.Kinds.Entity? right) -> bool
+static ProductCli.Vocabulary.Kinds.Entity.operator ==(ProductCli.Vocabulary.Kinds.Entity? left, ProductCli.Vocabulary.Kinds.Entity? right) -> bool
+static ProductCli.Vocabulary.Kinds.EventReference.operator !=(ProductCli.Vocabulary.Kinds.EventReference? left, ProductCli.Vocabulary.Kinds.EventReference? right) -> bool
+static ProductCli.Vocabulary.Kinds.EventReference.operator ==(ProductCli.Vocabulary.Kinds.EventReference? left, ProductCli.Vocabulary.Kinds.EventReference? right) -> bool
+static ProductCli.Vocabulary.Kinds.Field.operator !=(ProductCli.Vocabulary.Kinds.Field? left, ProductCli.Vocabulary.Kinds.Field? right) -> bool
+static ProductCli.Vocabulary.Kinds.Field.operator ==(ProductCli.Vocabulary.Kinds.Field? left, ProductCli.Vocabulary.Kinds.Field? right) -> bool
+static ProductCli.Vocabulary.Kinds.Flag.operator !=(ProductCli.Vocabulary.Kinds.Flag left, ProductCli.Vocabulary.Kinds.Flag right) -> bool
+static ProductCli.Vocabulary.Kinds.Flag.operator ==(ProductCli.Vocabulary.Kinds.Flag left, ProductCli.Vocabulary.Kinds.Flag right) -> bool
+static ProductCli.Vocabulary.Kinds.Flow.operator !=(ProductCli.Vocabulary.Kinds.Flow? left, ProductCli.Vocabulary.Kinds.Flow? right) -> bool
+static ProductCli.Vocabulary.Kinds.Flow.operator ==(ProductCli.Vocabulary.Kinds.Flow? left, ProductCli.Vocabulary.Kinds.Flow? right) -> bool
+static ProductCli.Vocabulary.Kinds.Interaction.operator !=(ProductCli.Vocabulary.Kinds.Interaction? left, ProductCli.Vocabulary.Kinds.Interaction? right) -> bool
+static ProductCli.Vocabulary.Kinds.Interaction.operator ==(ProductCli.Vocabulary.Kinds.Interaction? left, ProductCli.Vocabulary.Kinds.Interaction? right) -> bool
+static ProductCli.Vocabulary.Kinds.Invariant.operator !=(ProductCli.Vocabulary.Kinds.Invariant? left, ProductCli.Vocabulary.Kinds.Invariant? right) -> bool
+static ProductCli.Vocabulary.Kinds.Invariant.operator ==(ProductCli.Vocabulary.Kinds.Invariant? left, ProductCli.Vocabulary.Kinds.Invariant? right) -> bool
+static ProductCli.Vocabulary.Kinds.Journey.operator !=(ProductCli.Vocabulary.Kinds.Journey? left, ProductCli.Vocabulary.Kinds.Journey? right) -> bool
+static ProductCli.Vocabulary.Kinds.Journey.operator ==(ProductCli.Vocabulary.Kinds.Journey? left, ProductCli.Vocabulary.Kinds.Journey? right) -> bool
+static ProductCli.Vocabulary.Kinds.Literal.operator !=(ProductCli.Vocabulary.Kinds.Literal left, ProductCli.Vocabulary.Kinds.Literal right) -> bool
+static ProductCli.Vocabulary.Kinds.Literal.operator ==(ProductCli.Vocabulary.Kinds.Literal left, ProductCli.Vocabulary.Kinds.Literal right) -> bool
+static ProductCli.Vocabulary.Kinds.NamedAlgorithm.operator !=(ProductCli.Vocabulary.Kinds.NamedAlgorithm? left, ProductCli.Vocabulary.Kinds.NamedAlgorithm? right) -> bool
+static ProductCli.Vocabulary.Kinds.NamedAlgorithm.operator ==(ProductCli.Vocabulary.Kinds.NamedAlgorithm? left, ProductCli.Vocabulary.Kinds.NamedAlgorithm? right) -> bool
+static ProductCli.Vocabulary.Kinds.Product.operator !=(ProductCli.Vocabulary.Kinds.Product? left, ProductCli.Vocabulary.Kinds.Product? right) -> bool
+static ProductCli.Vocabulary.Kinds.Product.operator ==(ProductCli.Vocabulary.Kinds.Product? left, ProductCli.Vocabulary.Kinds.Product? right) -> bool
+static ProductCli.Vocabulary.Kinds.Projector.operator !=(ProductCli.Vocabulary.Kinds.Projector? left, ProductCli.Vocabulary.Kinds.Projector? right) -> bool
+static ProductCli.Vocabulary.Kinds.Projector.operator ==(ProductCli.Vocabulary.Kinds.Projector? left, ProductCli.Vocabulary.Kinds.Projector? right) -> bool
+static ProductCli.Vocabulary.Kinds.QualityDemand.operator !=(ProductCli.Vocabulary.Kinds.QualityDemand? left, ProductCli.Vocabulary.Kinds.QualityDemand? right) -> bool
+static ProductCli.Vocabulary.Kinds.QualityDemand.operator ==(ProductCli.Vocabulary.Kinds.QualityDemand? left, ProductCli.Vocabulary.Kinds.QualityDemand? right) -> bool
+static ProductCli.Vocabulary.Kinds.ReferenceData.operator !=(ProductCli.Vocabulary.Kinds.ReferenceData? left, ProductCli.Vocabulary.Kinds.ReferenceData? right) -> bool
+static ProductCli.Vocabulary.Kinds.ReferenceData.operator ==(ProductCli.Vocabulary.Kinds.ReferenceData? left, ProductCli.Vocabulary.Kinds.ReferenceData? right) -> bool
+static ProductCli.Vocabulary.Kinds.Relation.operator !=(ProductCli.Vocabulary.Kinds.Relation? left, ProductCli.Vocabulary.Kinds.Relation? right) -> bool
+static ProductCli.Vocabulary.Kinds.Relation.operator ==(ProductCli.Vocabulary.Kinds.Relation? left, ProductCli.Vocabulary.Kinds.Relation? right) -> bool
+static ProductCli.Vocabulary.Kinds.RuntimeBound.operator !=(ProductCli.Vocabulary.Kinds.RuntimeBound? left, ProductCli.Vocabulary.Kinds.RuntimeBound? right) -> bool
+static ProductCli.Vocabulary.Kinds.RuntimeBound.operator ==(ProductCli.Vocabulary.Kinds.RuntimeBound? left, ProductCli.Vocabulary.Kinds.RuntimeBound? right) -> bool
+static ProductCli.Vocabulary.Kinds.Scenario.operator !=(ProductCli.Vocabulary.Kinds.Scenario? left, ProductCli.Vocabulary.Kinds.Scenario? right) -> bool
+static ProductCli.Vocabulary.Kinds.Scenario.operator ==(ProductCli.Vocabulary.Kinds.Scenario? left, ProductCli.Vocabulary.Kinds.Scenario? right) -> bool
+static ProductCli.Vocabulary.Kinds.ScopeKey.operator !=(ProductCli.Vocabulary.Kinds.ScopeKey? left, ProductCli.Vocabulary.Kinds.ScopeKey? right) -> bool
+static ProductCli.Vocabulary.Kinds.ScopeKey.operator ==(ProductCli.Vocabulary.Kinds.ScopeKey? left, ProductCli.Vocabulary.Kinds.ScopeKey? right) -> bool
+static ProductCli.Vocabulary.Kinds.ScopeRule.operator !=(ProductCli.Vocabulary.Kinds.ScopeRule? left, ProductCli.Vocabulary.Kinds.ScopeRule? right) -> bool
+static ProductCli.Vocabulary.Kinds.ScopeRule.operator ==(ProductCli.Vocabulary.Kinds.ScopeRule? left, ProductCli.Vocabulary.Kinds.ScopeRule? right) -> bool
+static ProductCli.Vocabulary.Kinds.StateAnnotation.operator !=(ProductCli.Vocabulary.Kinds.StateAnnotation? left, ProductCli.Vocabulary.Kinds.StateAnnotation? right) -> bool
+static ProductCli.Vocabulary.Kinds.StateAnnotation.operator ==(ProductCli.Vocabulary.Kinds.StateAnnotation? left, ProductCli.Vocabulary.Kinds.StateAnnotation? right) -> bool
+static ProductCli.Vocabulary.Kinds.SubjectKind.operator !=(ProductCli.Vocabulary.Kinds.SubjectKind? left, ProductCli.Vocabulary.Kinds.SubjectKind? right) -> bool
+static ProductCli.Vocabulary.Kinds.SubjectKind.operator ==(ProductCli.Vocabulary.Kinds.SubjectKind? left, ProductCli.Vocabulary.Kinds.SubjectKind? right) -> bool
+static ProductCli.Vocabulary.Kinds.System.operator !=(ProductCli.Vocabulary.Kinds.System? left, ProductCli.Vocabulary.Kinds.System? right) -> bool
+static ProductCli.Vocabulary.Kinds.System.operator ==(ProductCli.Vocabulary.Kinds.System? left, ProductCli.Vocabulary.Kinds.System? right) -> bool
+static ProductCli.Vocabulary.Kinds.SystemRoot.operator !=(ProductCli.Vocabulary.Kinds.SystemRoot? left, ProductCli.Vocabulary.Kinds.SystemRoot? right) -> bool
+static ProductCli.Vocabulary.Kinds.SystemRoot.operator ==(ProductCli.Vocabulary.Kinds.SystemRoot? left, ProductCli.Vocabulary.Kinds.SystemRoot? right) -> bool
+static ProductCli.Vocabulary.Kinds.Text.operator !=(ProductCli.Vocabulary.Kinds.Text left, ProductCli.Vocabulary.Kinds.Text right) -> bool
+static ProductCli.Vocabulary.Kinds.Text.operator ==(ProductCli.Vocabulary.Kinds.Text left, ProductCli.Vocabulary.Kinds.Text right) -> bool
+static ProductCli.Vocabulary.Kinds.Trigger.operator !=(ProductCli.Vocabulary.Kinds.Trigger? left, ProductCli.Vocabulary.Kinds.Trigger? right) -> bool
+static ProductCli.Vocabulary.Kinds.Trigger.operator ==(ProductCli.Vocabulary.Kinds.Trigger? left, ProductCli.Vocabulary.Kinds.Trigger? right) -> bool
+static ProductCli.Vocabulary.Kinds.UIStep.operator !=(ProductCli.Vocabulary.Kinds.UIStep? left, ProductCli.Vocabulary.Kinds.UIStep? right) -> bool
+static ProductCli.Vocabulary.Kinds.UIStep.operator ==(ProductCli.Vocabulary.Kinds.UIStep? left, ProductCli.Vocabulary.Kinds.UIStep? right) -> bool
+static ProductCli.Vocabulary.Kinds.ValueObject.operator !=(ProductCli.Vocabulary.Kinds.ValueObject? left, ProductCli.Vocabulary.Kinds.ValueObject? right) -> bool
+static ProductCli.Vocabulary.Kinds.ValueObject.operator ==(ProductCli.Vocabulary.Kinds.ValueObject? left, ProductCli.Vocabulary.Kinds.ValueObject? right) -> bool
+static ProductCli.Vocabulary.Kinds.View.operator !=(ProductCli.Vocabulary.Kinds.View? left, ProductCli.Vocabulary.Kinds.View? right) -> bool
+static ProductCli.Vocabulary.Kinds.View.operator ==(ProductCli.Vocabulary.Kinds.View? left, ProductCli.Vocabulary.Kinds.View? right) -> bool
+static ProductCli.Vocabulary.Kinds.VocabularyIri.operator !=(ProductCli.Vocabulary.Kinds.VocabularyIri left, ProductCli.Vocabulary.Kinds.VocabularyIri right) -> bool
+static ProductCli.Vocabulary.Kinds.VocabularyIri.operator ==(ProductCli.Vocabulary.Kinds.VocabularyIri left, ProductCli.Vocabulary.Kinds.VocabularyIri right) -> bool
+static ProductCli.Vocabulary.Kinds.WhatElement.operator !=(ProductCli.Vocabulary.Kinds.WhatElement? left, ProductCli.Vocabulary.Kinds.WhatElement? right) -> bool
+static ProductCli.Vocabulary.Kinds.WhatElement.operator ==(ProductCli.Vocabulary.Kinds.WhatElement? left, ProductCli.Vocabulary.Kinds.WhatElement? right) -> bool
 static ProductCli.Vocabulary.SdlcEdition.Hash.get -> string!
 static ProductCli.Vocabulary.SdlcEdition.OpenOntology() -> System.IO.Stream!
 static ProductCli.Vocabulary.SdlcEdition.OpenShapes() -> System.IO.Stream!
 static ProductCli.Vocabulary.SdlcEdition.VersionIri.get -> System.Uri!
+static ProductCli.Vocabulary.WhatGraph.Read(Varve.Rdf.IQuadSource! graph) -> System.Collections.Immutable.ImmutableArray<ProductCli.Vocabulary.Kinds.WhatElement!>
+static ProductCli.Vocabulary.WhatGraph.Write(System.Collections.Generic.IEnumerable<ProductCli.Vocabulary.Kinds.WhatElement!>! elements) -> Varve.Rdf.InMemoryDataset!
+virtual ProductCli.Vocabulary.Kinds.WhatElement.EqualityContract.get -> System.Type!
+virtual ProductCli.Vocabulary.Kinds.WhatElement.Equals(ProductCli.Vocabulary.Kinds.WhatElement? other) -> bool
+virtual ProductCli.Vocabulary.Kinds.WhatElement.PrintMembers(System.Text.StringBuilder! builder) -> bool
+~override ProductCli.Vocabulary.Kinds.ElementIri.Equals(object obj) -> bool
+~override ProductCli.Vocabulary.Kinds.Flag.Equals(object obj) -> bool
+~override ProductCli.Vocabulary.Kinds.Flag.ToString() -> string
+~override ProductCli.Vocabulary.Kinds.Literal.Equals(object obj) -> bool
+~override ProductCli.Vocabulary.Kinds.Literal.ToString() -> string
+~override ProductCli.Vocabulary.Kinds.Text.Equals(object obj) -> bool
+~override ProductCli.Vocabulary.Kinds.VocabularyIri.Equals(object obj) -> bool
