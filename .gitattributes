@@ -7,3 +7,6 @@ tests/fixtures/ddd/** -text
 
 # The sdlc: edition's files are pinned by sha256 (ADR-0015), so git never touches their bytes.
 src/ProductCli.Vocabulary/Edition/** -text
+
+# The lift input is pinned by graph hash and kept as the tag's blob (ADR-0016 D1), so git never touches its bytes.
+lift/input/** -text

@@ -16,6 +16,10 @@ ADRs and its tests**, and its release descriptors (D1.24).
 - `eng/gates/` holds the checks `.github/workflows/gates.yml` runs.
 - `src/` holds the eight layer projects, `tests/` their tests and the probes
   under `tests/fixtures/` (slice 0, D1.25, #167).
+- `lift/` holds the lift's frozen input and its map, `lift/map-1.json`
+  (ADR-0016). The map is written once and never regenerated: a correction is
+  `map-2.json` under a new ADR. `ProductCli.Lift.Tests` checks it against the
+  input, read by its graph hash, and the embedded edition.
 
 ## Build, test, publish
 
