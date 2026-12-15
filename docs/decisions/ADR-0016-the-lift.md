@@ -149,7 +149,7 @@ ADR-0009 put the migration's outputs at `tools/migrate-pf` and `fixtures/self-ho
   - the product;
   - `terms` and `drops`;
   - `vocabulary`, each row with its `adoptedBy`;
-  - `droppedSubjects`;
+  - `droppedSubjects`, each with its reason. A subject dropped by a ruling rather than as How or catalogue (Q-B) also carries its `adoptedBy`, the input's rationale, and `see`, the issue that carries it on (#59);
   - `elements`: key, kind, IRI, label where one is lifted or derived, and a wire name with its `adoptedBy`;
   - `authored`: subject key, predicate, object (an element key, an IRI or a literal), reason and `adoptedBy`.
 
