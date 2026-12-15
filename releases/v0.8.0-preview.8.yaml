@@ -36,6 +36,9 @@ summary: |
     violation under edition 1, and 12 warnings.
   - **`ProductCli.Lift.Tests`**, which reads the input through its graph
     hash and checks the map's coverage, identities, wire names and
-    adoption. `AdoptionTests` fails until review adopts every wire name,
-    vocabulary row and authored row.
+    adoption.
+  - **Adopted in review** (#195, review 6347594898): every wire name,
+    vocabulary row and authored row, and the drop of
+    `rel-session-inphase-phase`, which keeps the input's rationale and a
+    link to #59.
   - **`AGENTS.md`** names `lift/`.
